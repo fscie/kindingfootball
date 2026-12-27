@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#157336">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="拾柴足球放映厅">
+<meta name="format-detection" content="telephone=no">
+<title>拾柴足球放映厅</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:#12301D;min-height:100vh;-webkit-font-smoothing:antialiased;
+  background-color:#157336;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 96px,rgba(0,0,0,.055) 96px 192px),
+    radial-gradient(circle at 50% 0%,#219049 0%,#0F5C2B 62%,#0B4822 100%);
+  background-attachment:scroll}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+input,textarea{font-family:inherit}
+img{-webkit-user-drag:none}
+
+/* ===== 孩子端：首页 ===== */
+.home{max-width:860px;margin:0 auto;padding:20px 16px 48px;position:relative}
+.home::before{content:"";position:absolute;left:50%;top:-150px;width:300px;height:300px;margin-left:-150px;border:3px solid rgba(255,255,255,.14);border-radius:50%;pointer-events:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 16px;position:relative;margin-bottom:14px}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.65),rgba(255,255,255,.15) 60%,rgba(255,255,255,.05))}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.logo{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#E8FF7A,#C7F03A);display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 5px 0 rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.7);flex-shrink:0}
+.topbar h1{font-size:21px;margin:0;letter-spacing:1px;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.28);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.82)}
+.sub b{color:#D9FF4A;font-size:15px;padding:0 2px}
+.lock-btn{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lock-btn:active{background:rgba(255,255,255,.32)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:8px 17px;border-radius:999px;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.32);font-size:14px;color:#fff;white-space:nowrap;flex-shrink:0;font-weight:600}
+.chip.on{background:#D9FF4A;border-color:#D9FF4A;color:#123A1F;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;cursor:pointer;border:2px solid rgba(255,255,255,.75)}
+.card:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.thumb{position:relative;aspect-ratio:16/9;background:#1E8A45;overflow:hidden}
+.thumb .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 16px,rgba(0,0,0,.08) 16px 32px),linear-gradient(135deg,#2FA658,#176C36);letter-spacing:3px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:block}
+.badge{position:absolute;left:8px;top:8px;z-index:2;font-size:11px;padding:2px 7px;border-radius:7px;color:#fff;font-weight:800;background:#FB7299}
+.badge.dy{background:#15181F}
+.dur{position:absolute;right:8px;bottom:8px;z-index:2;font-size:11px;background:rgba(0,0,0,.7);color:#fff;padding:2px 7px;border-radius:7px;font-variant-numeric:tabular-nums}
+.play-ico{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#D9FF4A;color:#123A1F;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 4px 0 rgba(0,0,0,.25);padding-left:3px}
+.card-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:14.5px;line-height:1.42;margin:0;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.84em;color:#12301D}
+.meta{display:flex;align-items:center;gap:8px;font-size:12px;color:#6F8A78;margin-top:auto}
+.tag{background:#E2F6C6;color:#1B7F3B;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px;flex-shrink:0}
+.author{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{text-align:center;padding:60px 20px;color:#6F8A78;font-size:14px;line-height:2}
+.home .empty{color:#EAF7E3}
+.home-foot{margin-top:28px;text-align:center;font-size:12px;color:rgba(255,255,255,.62);line-height:1.9}
+
+/* ===== 孩子端：播放页 ===== */
+.player-view{position:fixed;inset:0;background:#0B1510;color:#fff;z-index:60;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.p-top{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+.p-back{background:rgba(255,255,255,.14);color:#fff;font-size:14px;padding:7px 15px;border-radius:999px;flex-shrink:0}
+.p-title{flex:1;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-fs{background:rgba(255,255,255,.14);color:#fff;width:36px;height:36px;border-radius:50%;font-size:15px;flex-shrink:0}
+.p-stage{position:relative;width:100%;max-width:960px;margin:0 auto;background:#000}
+.p-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.p-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.p-done{position:absolute;inset:0;background:rgba(8,22,14,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;z-index:5}
+.p-done[hidden]{display:none}
+.done-emoji{font-size:44px;line-height:1}
+.done-title{font-size:22px;font-weight:900;color:#D9FF4A}
+.done-sub{font-size:13px;color:#AEB9B0;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-info{max-width:960px;width:100%;margin:12px auto 0;padding:0 16px;font-size:13.5px;color:#B4C4B8;line-height:1.6;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.p-info .tag{background:rgba(217,255,74,.16);color:#D9FF4A}
+.p-actions{max-width:960px;width:100%;margin:16px auto 0;padding:0 16px 34px;display:flex;flex-direction:column;gap:10px}
+.btn{border-radius:14px;padding:13px 16px;font-size:15.5px;font-weight:800}
+.btn.primary{background:linear-gradient(135deg,#E8FF7A,#C7F03A);color:#123A1F;width:100%;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.btn.primary:active{transform:translateY(2px)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;flex:1}
+.p-row{display:flex;gap:10px;width:100%}
+.p-tip{font-size:12px;color:#7E9488;text-align:center;line-height:1.6}
+
+/* ===== 家长端 ===== */
+.parent{max-width:820px;margin:0 auto;padding:18px 16px 70px}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.ptop .title{font-size:19px;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.ptop .title small{font-size:12px;color:rgba(255,255,255,.78);font-weight:500;margin-left:6px}
+.back-kid{background:#D9FF4A;border:none;color:#123A1F;font-size:13px;font-weight:800;padding:9px 15px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.tabs{display:flex;background:rgba(0,0,0,.26);padding:4px;border-radius:14px;margin-bottom:14px}
+.tab{flex:1;padding:9px 0;text-align:center;border-radius:11px;font-size:14px;color:rgba(255,255,255,.85);background:transparent;font-weight:600}
+.tab.on{background:#fff;font-weight:900;color:#12301D;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.panel{background:#fff;border:none;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.panel h3{margin:0 0 4px;font-size:15px;font-weight:900;color:#12301D}
+label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px;color:#2C5A3C}
+textarea,input[type=text],input[type=password]{width:100%;border:1.5px solid #D5E8CE;border-radius:12px;padding:11px 12px;font-size:14px;background:#F9FDF6;color:#12301D;outline:none}
+textarea:focus,input:focus{border-color:#2FA658}
+textarea{resize:vertical}
+.btn-lg{width:100%;border-radius:13px;padding:13px;font-size:15px;font-weight:900;background:linear-gradient(135deg,#E8FF7A,#C7F03A);color:#123A1F;margin-top:16px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn-lg:active{transform:translateY(2px)}
+.btn-sec{background:#E9F8DC;color:#176C36;border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:800;width:100%;margin-top:10px}
+.io-row{display:flex;gap:10px;margin-top:12px}
+.io-row .btn-sec{margin-top:0;flex:1}
+.m-row{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed #D5E8CE;align-items:center}
+.m-row:last-child{border-bottom:none}
+.m-thumb{width:78px;aspect-ratio:16/9;border-radius:9px;background:linear-gradient(135deg,#2FA658,#176C36);overflow:hidden;flex-shrink:0;position:relative}
+.m-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.m-thumb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:800}
+.m-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.m-title{font-size:13.5px;padding:7px 9px}
+.m-sub{display:flex;gap:6px;align-items:center}
+.m-tag{width:88px;font-size:12.5px;padding:6px 8px;flex-shrink:0}
+.m-plat{font-size:11px;color:#6F8A78;background:#EEF7E8;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.m-dur{font-size:11px;color:#6F8A78;white-space:nowrap}
+.m-ops{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.m-ops button{width:34px;height:28px;border-radius:8px;background:#E9F8DC;color:#176C36;font-size:13px;line-height:1}
+.m-ops .danger{background:#FFE8E4;color:#D24B3A}
+.status{font-size:13px;margin-top:10px;line-height:1.7;color:#2C5A3C;white-space:pre-wrap;word-break:break-all}
+.hint{font-size:12.5px;color:#7C9488;line-height:1.75;margin-top:10px}
+.note{background:#F3FBE9;border:1px dashed #BBDFA0;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#3E6B4E;line-height:1.8;margin-top:12px}
+.note b{color:#176C36}
+.pin-warn{background:#FFF4D6;color:#9A6B00;font-size:12.5px;font-weight:800;padding:10px 12px;border-radius:10px;margin-bottom:6px;line-height:1.6}
+
+/* ===== 家长密码弹窗 ===== */
+.modal{position:fixed;inset:0;background:rgba(8,24,14,.65);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:80;padding:20px}
+.pin-card{background:#fff;border-radius:24px;padding:22px 20px 20px;width:100%;max-width:330px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.pin-card h2{margin:0 0 4px;font-size:18px;font-weight:900;color:#12301D}
+.pin-card p{margin:0;font-size:13px;color:#7C9488}
+.pin-dots{display:flex;gap:14px;justify-content:center;margin:18px 0 8px;height:16px}
+.dot{width:14px;height:14px;border-radius:50%;background:#DDEDD6;transition:background .15s}
+.dot.on{background:#2FA658}
+.pin-dots.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.key{padding:14px 0;border-radius:14px;background:#F0F8EA;font-size:20px;font-weight:800;color:#173A24}
+.key:active{background:#D9F2C4}
+.key.fn{font-size:14px;color:#6F8A78;font-weight:700}
+.pin-cancel{margin-top:14px;background:transparent;color:#7C9488;font-size:13.5px;padding:6px 12px}
+.pin-hint{margin-top:10px;font-size:12px;color:#A9BFAE;line-height:1.6}
+
+/* ===== toast ===== */
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:rgba(10,28,17,.94);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:999px;z-index:99;opacity:0;transition:all .25s;pointer-events:none;max-width:86%;text-align:center;border:1px solid rgba(217,255,74,.25)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== 教练席：卡片式管理 ===== */
+.mg-bar{display:flex;gap:8px;align-items:center;margin-top:10px}
+.mg-search{flex:1;position:relative}
+.mg-search input{width:100%;border:1.5px solid #D5E8CE;border-radius:999px;padding:11px 14px 11px 38px;font-size:14px;background:#F9FDF6;color:#12301D;outline:none}
+.mg-search input:focus{border-color:#2FA658}
+.mg-search::before{content:"🔍";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.7;pointer-events:none}
+.mg-tags{display:flex;gap:6px;overflow-x:auto;padding:11px 0 2px;scrollbar-width:none}
+.mg-tags::-webkit-scrollbar{display:none}
+.mg-tag-btn{padding:6px 13px;border-radius:999px;background:#EEF7E8;color:#2C5A3C;font-size:12.5px;font-weight:700;white-space:nowrap;flex-shrink:0;border:1.5px solid transparent}
+.mg-tag-btn.on{background:#2FA658;color:#fff;border-color:#2FA658}
+.mg-count{font-size:12px;color:#7C9488;margin:9px 2px 0}
+.mg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+@media(min-width:680px){.mg-grid{grid-template-columns:repeat(3,1fr)}}
+.mg-card{background:#F9FDF6;border:1.5px solid #E0EFD8;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.mg-thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#2FA658,#176C36);overflow:hidden}
+.mg-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+.mg-thumb .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:rgba(255,255,255,.9)}
+.mg-thumb .badge{left:6px;top:6px;font-size:10px;padding:1px 6px}
+.mg-thumb .dur{right:6px;bottom:6px;font-size:10px;padding:1px 6px}
+.mg-thumb .tag{position:absolute;left:6px;bottom:6px;z-index:2;font-size:10.5px;padding:1px 7px;background:rgba(217,255,74,.95);color:#123A1F}
+.mg-body{padding:8px 9px 9px;display:flex;flex-direction:column;gap:5px;flex:1}
+.mg-title{font-size:13px;line-height:1.4;font-weight:800;color:#12301D;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.mg-author{font-size:11px;color:#6F8A78;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:1.2em}
+.mg-ops{display:flex;gap:5px;margin-top:auto;padding-top:4px}
+.mg-ops button{flex:1;height:30px;border-radius:8px;background:#E9F8DC;color:#176C36;font-size:12px;font-weight:800;line-height:1;padding:0}
+.mg-ops .edit{background:#DDEFFF;color:#1A5FB4}
+.mg-ops .danger{background:#FFE8E4;color:#D24B3A}
+.mg-more{width:100%;margin-top:2px;border-radius:12px;padding:11px;background:#EEF7E8;color:#176C36;font-size:13.5px;font-weight:800}
+.mg-empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:#7C9488;font-size:13.5px;line-height:1.9}
+.edit-card{background:#fff;border-radius:22px;padding:18px 16px 16px;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:left}
+.edit-card h3{margin:0 0 10px;font-size:16px;font-weight:900;color:#12301D}
+.edit-card .ed-thumb{width:100%;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#2FA658,#176C36);position:relative;overflow:hidden;margin-bottom:2px}
+.edit-card .ed-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.edit-card .ed-meta{font-size:12px;color:#7C9488;margin-top:8px}
+.edit-ops{display:flex;gap:8px;margin-top:12px}
+.edit-ops button{flex:1;border-radius:12px;padding:11px 0;font-size:13.5px;font-weight:800;background:#E9F8DC;color:#176C36}
+.edit-ops .save{background:linear-gradient(135deg,#E8FF7A,#C7F03A);color:#123A1F;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.edit-ops .danger{background:#FFE8E4;color:#D24B3A}
+/* ===== 管理：多选批量 ===== */
+.mg-selbtn{flex-shrink:0;padding:10px 14px;border-radius:999px;background:#EEF7E8;border:1.5px solid #2FA658;color:#176C36;font-size:13.5px;font-weight:800;white-space:nowrap}
+.mg-selbtn.on{background:#2FA658;color:#fff}
+.mg-seltip{background:#F3FBE9;border:1px dashed #BBDFA0;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#3E6B4E;line-height:1.6;margin-top:10px}
+.mg-check{position:absolute;right:6px;top:6px;z-index:3;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.94);border:2px solid #2FA658;color:#fff;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.mg-check.on{background:#2FA658;color:#fff}
+.mg-card.sel{outline:3px solid #2FA658;outline-offset:-1px;background:#F0FBE6}
+.mg-sel-hint{margin-top:auto;padding-top:4px;height:30px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#2FA658}
+.mg-card.sel .mg-sel-hint{color:#176C36}
+.parent.has-batch{padding-bottom:170px}
+.mg-batch{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.25);padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.mg-batch-info{font-size:13.5px;font-weight:800;color:#12301D;text-align:center}
+.mg-batch-info b{color:#176C36;font-size:16px;padding:0 2px}
+.mg-batch-btns{display:flex;gap:6px;flex-wrap:wrap}
+.mg-batch-btns button{flex:1;min-width:60px;padding:10px 4px;border-radius:11px;background:#EEF7E8;color:#176C36;font-size:13px;font-weight:800;white-space:nowrap}
+.mg-batch-btns .tagb{background:#DDEFFF;color:#1A5FB4}
+.mg-batch-btns .del{background:#FFE8E4;color:#D24B3A}
+.mg-batch-btns .done{background:linear-gradient(135deg,#E8FF7A,#C7F03A);color:#123A1F}
+/* ===== 收藏大咖 ===== */
+.chip.star-chip{background:#D9FF4A;border-color:#D9FF4A;color:#123A1F;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.back-plain{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.32);color:#fff;font-size:13.5px;font-weight:700;padding:8px 15px;border-radius:999px;margin:0 0 12px}
+.back-plain:active{background:rgba(255,255,255,.3)}
+.stars-head{margin:0 2px 14px}
+.stars-head h2{margin:0;font-size:20px;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);letter-spacing:.5px}
+.stars-head p{margin:6px 0 0;font-size:12.5px;color:rgba(255,255,255,.78);line-height:1.6}
+.stars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(min-width:640px){.stars-grid{grid-template-columns:repeat(4,1fr)}}
+.star-card{position:relative;background:#fff;border-radius:16px;padding:14px 8px 12px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.2);border:2px solid rgba(255,255,255,.75);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .12s}
+.star-card:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.star-rank{position:absolute;left:8px;top:8px;background:#FFB020;color:#4A2A00;font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:7px;letter-spacing:.3px}
+.star-ava{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.16);border:2.5px solid #fff;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.star-name{font-size:13.5px;font-weight:800;color:#12301D;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.star-sub{font-size:11px;color:#6F8A78;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.star-sub b{color:#176C36;font-size:13px}
+.sp{font-size:9.5px;font-weight:800;color:#fff;padding:1px 5px;border-radius:5px}
+.sp.dy{background:#15181F}
+.sp.bl{background:#FB7299}
+.star-go{font-size:11px;font-weight:800;color:#176C36;background:#E9F8DC;border-radius:999px;padding:3px 10px;margin-top:2px}
+.author-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(0,0,0,.24);border:1.5px solid rgba(217,255,74,.5);border-radius:999px;padding:8px 8px 8px 16px;margin:0 0 16px;color:#fff;font-size:13.5px}
+.author-bar b{color:#D9FF4A}
+.author-bar button{background:#D9FF4A;color:#123A1F;font-size:12.5px;font-weight:800;padding:6px 13px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+
+/* ===== 孩子端：看不了报错按钮 ===== */
+.p-report{width:100%;border-radius:12px;padding:11px 12px;font-size:13px;font-weight:700;background:rgba(255,159,67,.14);color:#FFC27A;border:1.5px dashed rgba(255,159,67,.5)}
+.p-report:active{background:rgba(255,159,67,.26)}
+.p-report.done{background:rgba(217,255,74,.14);color:#D9FF4A;border-color:rgba(217,255,74,.45)}
+
+/* ===== 教练席：操作日志 ===== */
+.log-row{padding:11px 2px;border-bottom:1px dashed #D5E8CE}
+.log-row:last-child{border-bottom:none}
+.log-row.is-warn{background:#FFF6E8;border-radius:10px;padding:11px 10px;margin:4px 0;border-bottom:none;border:1.5px solid #FFD9A8}
+.log-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.log-who{font-size:12px;font-weight:900;color:#12301D;background:#E9F8DC;border-radius:6px;padding:2px 7px}
+.log-act{font-size:11px;font-weight:900;border-radius:6px;padding:2px 7px;color:#fff}
+.log-act.act-green{background:#2FA658}
+.log-act.act-red{background:#D24B3A}
+.log-act.act-blue{background:#1A5FB4}
+.log-act.act-purple{background:#6C3FD6}
+.log-act.act-warn{background:#E8730C}
+.log-act.act-gray{background:#7C9488}
+.log-time{font-size:11.5px;color:#7C9488;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.log-text{font-size:13px;color:#2C5A3C;line-height:1.55;margin-top:5px;word-break:break-all}
+.log-row.is-warn .log-text{color:#8A4B00;font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   拾柴足球放映厅 · 家长精选视频 · 单文件应用
+   数据保存在当前浏览器 localStorage（键名 xxtk_v1）
+   家长入口：首页右上角小齿轮 → 输入 4 位家长密码（默认 2468）
+   ========================================================= */
+
+/* ---------- 默认示例视频（均为B站公开学习视频，可自行删除） ---------- */
+var SEED = [
+  {platform:'bilibili',vid:'BV1GGKweNEsB',title:'《元日》儿童朗读 · 小学生必背古诗词',tag:'语文',author:'苍髯轩',dur:73,cover:'https://i0.hdslb.com/bfs/archive/e68d841fa0f0013321397f4af0d308727c711a41.jpg'},
+  {platform:'bilibili',vid:'BV1fDjH6vEc5',title:'人教版英语三年级上册 单词表朗读 第一单元',tag:'英语',author:'燕燕老师-',dur:90,cover:'https://i0.hdslb.com/bfs/archive/2f4e1fec09494fb9e597a96f0993d6820e609b8b.jpg'},
+  {platform:'bilibili',vid:'BV1eHQ6YrEUd',title:'倍的认识（三年级数学）',tag:'数学',author:'三春卷卷',dur:249,cover:'https://i0.hdslb.com/bfs/archive/1d3bb8822daf171eccc3bf22fbb9b496f94c41a9.jpg'},
+  {platform:'bilibili',vid:'BV1Sd6AYYEiu',title:'三年级上古诗《采莲曲》',tag:'语文',author:'两只甜瓜',dur:302,cover:'https://i1.hdslb.com/bfs/archive/a6b4386da2df87f69794e9c13266ee13cdf43aef.jpg'},
+  {platform:'bilibili',vid:'BV1AB4y137nz',title:'三年级语文上册：古诗三首之《赠刘景文》',tag:'语文',author:'zhang老师语文小课堂',dur:419,cover:'https://i1.hdslb.com/bfs/archive/1da5a694df3d1f8c12c334e2fe51898ca1ea07ff.jpg'},
+  {platform:'bilibili',vid:'BV1XX4y1H793',title:'作文写不完、跑题、思路乱？学会列提纲',tag:'写作',author:'语文灰灰',dur:586,cover:'https://i0.hdslb.com/bfs/archive/fbb91ae7728f9eb14bf67f9bb658b420a9b4f759.jpg'},
+  {platform:'bilibili',vid:'BV1JS6wYUEzr',title:'人教PEP三年级英语上册 看音标拼读单词 Unit4',tag:'英语',author:'自刘的飞翔',dur:614,cover:'https://i1.hdslb.com/bfs/archive/168f8e486c5aa6e5b80d294f8e6a4fe3bb44a2de.jpg'}
+];
+
+var PRESET_REV = 3;
+var PRESET_ITEMS = [{"id":"blBV1BR1XzLECK","platform":"bilibili","vid":"BV1BR1XzLECK","title":"「维维足球-接球」Unisport系列教学：职业球员绝不会犯的7个第一脚触球错误（中文配音）","tag":"足球","author":"维维足球pro","dur":709,"cover":"https://i1.hdslb.com/bfs/archive/1ad54082cfb1e73732c6f2b4b5d00fabb8580708.jpg"},{"id":"blBV14ZCEztEiQ","platform":"bilibili","vid":"BV14ZCEztEiQ","title":"「维维足球-过人」小翔：面对上抢，这3招最好用（中文配音）","tag":"足球","author":"维维足球pro","dur":368,"cover":"https://i1.hdslb.com/bfs/archive/10155af7f419c2919ea5adf946041d39a13bdfe1.jpg"},{"id":"blBV1zHC2zdEmM","platform":"bilibili","vid":"BV1zHC2zdEmM","title":"「维维足球-转身」奥平卓也：顶尖球员都在用的转身启动速度详解（中文配音）","tag":"足球","author":"维维足球pro","dur":641,"cover":"https://i0.hdslb.com/bfs/archive/b78184218c7b0caeb6c24e14c80a8b8bfa391d7b.jpg"},{"id":"blBV1YVsq6xENg","platform":"bilibili","vid":"BV1YVsq6xENg","title":"「维维足球-过人」奥平卓也：过不了人  先从「急停」练起（中文配音）","tag":"足球","author":"维维足球pro","dur":630,"cover":"https://i0.hdslb.com/bfs/archive/99538ea1c7227523305c8fae869ef728d9a76991.jpg"},{"id":"dy7723909999102204531","platform":"douyin","vid":"7723909999102204531","title":"值得收藏的发界外球的小技巧","tag":"足球","author":"陈同学","dur":0,"cover":""},{"id":"dy7723508749109038345","platform":"douyin","vid":"7723508749109038345","title":"足球实用技术教学","tag":"足球","author":"辣马希鸭","dur":0,"cover":""},{"id":"dy7723439142079877866","platform":"douyin","vid":"7723439142079877866","title":"横拉踩步斜后推切-赶紧踩刹车一起学这招过人！","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7710185377876806931","platform":"douyin","vid":"7710185377876806931","title":"挑球怎么练？只要你会屈膝，原地挑球秒解锁，然后就能各种帅！","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7723185696663506185","platform":"douyin","vid":"7723185696663506185","title":"足球微课堂：过完人立马横切卡身位。","tag":"足球","author":"盘带大魔王","dur":0,"cover":""},{"id":"dy7721237715324243238","platform":"douyin","vid":"7721237715324243238","title":"10号都插上了，7号为什么不回传？ 上期有人问：“7号不会再传回去吗？” 两次回传，球走的是…","tag":"足球","author":"头昊球迷","dur":0,"cover":""},{"id":"dy7722109995478732051","platform":"douyin","vid":"7722109995478732051","title":"都踢五年了，你才踢一年 场边这段，叶导没留情面。 踢了一年球，跟妈妈说不想跟初中的大孩子踢，…","tag":"足球","author":"武汉特战队（足球俱乐部）官方号","dur":0,"cover":""},{"id":"dy7713749234256794725","platform":"douyin","vid":"7713749234256794725","title":"足球小课堂：切球叠步技巧","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7717976643129658675","platform":"douyin","vid":"7717976643129658675","title":"足球青训专项：防守技巧(3)臂距原理","tag":"足球","author":"成都大金足球青训高教","dur":0,"cover":""},{"id":"dy7717092427256958182","platform":"douyin","vid":"7717092427256958182","title":"踢边后卫别再和边锋跑重了！ 记住8 个字：他外你里，他里你外。⚽️ 艾特你的边路搭档，下次踢…","tag":"足球","author":"足球密码运动装备","dur":0,"cover":""},{"id":"dy7722923102963904610","platform":"douyin","vid":"7722923102963904610","title":"留洋小将新年大战 单挑赛集锦","tag":"足球","author":"董路","dur":0,"cover":""},{"id":"dy7719465879985081635","platform":"douyin","vid":"7719465879985081635","title":"足球技巧系列【第110期】 想要让防守球员完全猜不透你的突破方向，假动作就得这样练","tag":"足球","author":"涨球","dur":0,"cover":""},{"id":"dy7720862679031713058","platform":"douyin","vid":"7720862679031713058","title":"《边线球技术解密》 你发边线球是不是总没思路？这期视频给你答案","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7720159370558844913","platform":"douyin","vid":"7720159370558844913","title":"射门时角度如何选择","tag":"足球","author":"北岛足球","dur":0,"cover":""},{"id":"dy7722699230549124863","platform":"douyin","vid":"7722699230549124863","title":"后跨单车踩步过人-你敢不敢用这招帅你队友一脸？","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7722699326165716224","platform":"douyin","vid":"7722699326165716224","title":"同样往左拨，第二脚该用左脚还是右脚？ 把视频拉到00:56，盯住红衣后卫。 他伸脚来捅，你就…","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7722336583530597843","platform":"douyin","vid":"7722336583530597843","title":"边后卫接球第一大忌：往回停球！ ✅ 正确做法：接球前打开身体，往前迎球，主动寻找出球点。","tag":"足球","author":"足球IQ","dur":0,"cover":""},{"id":"dy7721795639675276598","platform":"douyin","vid":"7721795639675276598","title":"中锋拿球队友怎么跑？","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7721989765519707392","platform":"douyin","vid":"7721989765519707392","title":"外跨单车，怎么让后卫先迈错一步？ 踩了半天单车，后卫怎么还站在原地？ 想从左边过，右脚先从里…","tag":"足球","author":"头昊球迷","dur":0,"cover":""},{"id":"dy7721120351371210082","platform":"douyin","vid":"7721120351371210082","title":"日式训练","tag":"足球","author":"2014周子煜（日本福冈）","dur":0,"cover":""},{"id":"dy7721593102728727823","platform":"douyin","vid":"7721593102728727823","title":"《后腰拿球队友怎么跑》 你踢后腰有没有感觉球很烫脚，没有出球点，只能被迫出球甚至送反击","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7720477728202194021","platform":"douyin","vid":"7720477728202194021","title":"中场必看！无球跑动撕开防线技巧！ 很多中场球员总想着拿球突破，却忽略了无球跑动的致命杀伤力！","tag":"足球","author":"足球IQ","dur":0,"cover":""},{"id":"dy7702423996804992299","platform":"douyin","vid":"7702423996804992299","title":"边后卫位置技术","tag":"足球","author":"许小龙-足球训练营","dur":0,"cover":""},{"id":"dy7720858636423061371","platform":"douyin","vid":"7720858636423061371","title":"一对一防守，别只会被动后退！防守球员也可以利用假动作打乱进攻球员的节奏，迫使对手仓促处理球，…","tag":"足球","author":"541青训","dur":0,"cover":""},{"id":"dy7716514606486673851","platform":"douyin","vid":"7716514606486673851","title":"五种面对防守人的高效摆脱 保证你能用的到","tag":"足球","author":"北岛足球","dur":0,"cover":""},{"id":"dy7721207554084293931","platform":"douyin","vid":"7721207554084293931","title":"每日教你一个足球动作，今日动作：踩单车","tag":"足球","author":"健力宝体育","dur":0,"cover":""},{"id":"dy7719831869595913506","platform":"douyin","vid":"7719831869595913506","title":"足球青训专项：远角射门(1)","tag":"足球","author":"成都大金足球青训高教","dur":0,"cover":""},{"id":"dy7720976829909867755","platform":"douyin","vid":"7720976829909867755","title":"人球结合","tag":"足球","author":"玉昆未来之星—杨教练（海埂校区）","dur":0,"cover":""},{"id":"dy7720851158352276731","platform":"douyin","vid":"7720851158352276731","title":"足球小课堂：中场接球的角度","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7720622853742603249","platform":"douyin","vid":"7720622853742603249","title":"防守技术动作纠正，11岁孩子的转变","tag":"足球","author":"戴琳","dur":0,"cover":""},{"id":"dy7723567431276416297","platform":"douyin","vid":"7723567431276416297","title":"21 天锁定英语高频重点，循序渐进，把考点牢牢吃透","tag":"其他","author":"","dur":0,"cover":""},{"id":"dy7553639262726999305","platform":"douyin","vid":"7553639262726999305","title":"格力称空调不行抽多久真空也白扯","tag":"其他","author":"","dur":0,"cover":""},{"id":"dy7420815725960367394","platform":"douyin","vid":"7420815725960367394","title":"彩生宠物店（中）","tag":"其他","author":"","dur":0,"cover":""},{"id":"dy7420386920770833690","platform":"douyin","vid":"7420386920770833690","title":"文帝对待“三个贤侄”","tag":"其他","author":"","dur":0,"cover":""},{"id":"dy7517637196065672498","platform":"douyin","vid":"7517637196065672498","title":"疑犯追踪 第一季 中英字幕 22","tag":"其他","author":"","dur":0,"cover":""},{"id":"dy7337709203533974799","platform":"douyin","vid":"7337709203533974799","title":"巴昱凯《化风行万里》完整版！","tag":"其他","author":"","dur":0,"cover":""},{"id":"dy7410966008917249307","platform":"douyin","vid":"7410966008917249307","title":"手搓电磁轨道发射器","tag":"其他","author":"","dur":0,"cover":""},{"id":"dy7424853809635003686","platform":"douyin","vid":"7424853809635003686","title":"“最近排位敖隐泛滥，让孙尚香来教你做人”","tag":"其他","author":"","dur":0,"cover":""},{"id":"dy7720699853710017179","platform":"douyin","vid":"7720699853710017179","title":"董路老师亲临指导！ 感谢董路老师为 15/16精英梯队带来了一堂非常精彩的专项课，孩子们收获…","tag":"足球","author":"汇信运控球","dur":0,"cover":""},{"id":"dy7715389162458795279","platform":"douyin","vid":"7715389162458795279","title":"为啥高手过人，一定要上手？看亚马尔和维尼修斯是怎么做的？","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7653302111400736595","platform":"douyin","vid":"7653302111400736595","title":"弧线球总是踢不出力量和弧度？今天教你如何踢出又弧又长的弧线球 为什么你的弧线球总是没力量、踢…","tag":"足球","author":"沉浸足球","dur":0,"cover":""},{"id":"dy7717514613894608613","platform":"douyin","vid":"7717514613894608613","title":"足球小课堂：停球时护球的方法","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7719377908006915355","platform":"douyin","vid":"7719377908006915355","title":"《后腰踢法教学》 为什么别人的后腰总能出现在关键的位置，你跑断腿还是无效防守？","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7718952788251815803","platform":"douyin","vid":"7718952788251815803","title":"足球实战小课堂：外套跑位的方法","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7715736118498935177","platform":"douyin","vid":"7715736118498935177","title":"射门确实漂亮，但射门空间，是他们一步一步骗出来的！","tag":"足球","author":"梅开八度","dur":0,"cover":""},{"id":"dy7701654319125302491","platform":"douyin","vid":"7701654319125302491","title":"贴地弧线传球","tag":"足球","author":"Lw正","dur":0,"cover":""},{"id":"dy7716505668022696698","platform":"douyin","vid":"7716505668022696698","title":"足球实战小课堂：压迫的方法和目的","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7702377453322305273","platform":"douyin","vid":"7702377453322305273","title":"足球防守4个错误习惯你中了几个？","tag":"足球","author":"三点伴足球","dur":0,"cover":""},{"id":"dy7717979147809790117","platform":"douyin","vid":"7717979147809790117","title":"足球小课堂：被过之后的拦截","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7718947328015167670","platform":"douyin","vid":"7718947328015167670","title":"小球员，大梦想。","tag":"足球","author":"赵｜静守球场","dur":0,"cover":""},{"id":"dy7718873278924435418","platform":"douyin","vid":"7718873278924435418","title":"这难道就是意大利足球复兴的起点？","tag":"足球","author":"梅开八度","dur":0,"cover":""},{"id":"dy7718730310078221622","platform":"douyin","vid":"7718730310078221622","title":"这就是足球的创造，当你防住所有危险时，可能新的危险也诞生了","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7718676933009067264","platform":"douyin","vid":"7718676933009067264","title":"《中场摆脱教学》 为什么别人的中场能被称为节拍器呢？这期视频给你答案","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7717241827077983818","platform":"douyin","vid":"7717241827077983818","title":"“左后卫的神” 这期给大家带来米兰王子“保罗 马尔蒂尼”的铲留球","tag":"足球","author":"Lw正","dur":0,"cover":""},{"id":"dy7717621547020463706","platform":"douyin","vid":"7717621547020463706","title":"边后卫回追快边锋，别一上来就扑球，先往回跑封线、护住中路，位置回来了再贴人。","tag":"足球","author":"541青训","dur":0,"cover":""},{"id":"dy7688532397525146341","platform":"douyin","vid":"7688532397525146341","title":"足球小课堂：随球动作的影响","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7717568476412862697","platform":"douyin","vid":"7717568476412862697","title":"100%个人技术训练 🇨🇳⚽️西安小将🫀🇦🇷 ☑️长传球 👏🏻张洺硕 2014","tag":"足球","author":"NAHUEL-纳乌尔 西安小将","dur":0,"cover":""},{"id":"dy7713950592556715279","platform":"douyin","vid":"7713950592556715279","title":"真男人踢足球！一定要敢于对抗！","tag":"足球","author":"小郝带你踢球","dur":0,"cover":""},{"id":"dy7718244473348416122","platform":"douyin","vid":"7718244473348416122","title":"足球小课堂：一脚球传球","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7717849972762901711","platform":"douyin","vid":"7717849972762901711","title":"董路！！穆里尼奥实现了你对高位逼抢和密集防守战术的破解！！","tag":"足球","author":"F99","dur":0,"cover":""},{"id":"dy7714357016072010169","platform":"douyin","vid":"7714357016072010169","title":"如何提升弱侧脚 解锁无逆足","tag":"足球","author":"北岛足球","dur":0,"cover":""},{"id":"dy7717123084483135482","platform":"douyin","vid":"7717123084483135482","title":"弱侧脚全方面提升","tag":"足球","author":"北岛足球","dur":0,"cover":""},{"id":"dy7714718598811487503","platform":"douyin","vid":"7714718598811487503","title":"作为中场，你还在丢球嘛？","tag":"足球","author":"小郝带你踢球","dur":0,"cover":""},{"id":"dy7715835154833709914","platform":"douyin","vid":"7715835154833709914","title":"这个职业级细节值得你学习📖","tag":"足球","author":"541青训","dur":0,"cover":""},{"id":"dy7716858659636802043","platform":"douyin","vid":"7716858659636802043","title":"刘卓小朋友，顶级铲留球训练 根据孩子的特点，进行补强","tag":"足球","author":"戴琳","dur":0,"cover":""},{"id":"dy7716114189739183370","platform":"douyin","vid":"7716114189739183370","title":"“这样防的话，那我可要认真了”","tag":"足球","author":"次元sport","dur":0,"cover":""},{"id":"dy7709450134430620154","platform":"douyin","vid":"7709450134430620154","title":"最受不了花里胡哨的…","tag":"足球","author":"足球扛把子","dur":0,"cover":""},{"id":"dy7714162799093632275","platform":"douyin","vid":"7714162799093632275","title":"弧线球不是靠脚腕硬搓，是这3步全做反了！ 拆解海外千万播放射门课，野球场兜出大香蕉弧线就靠这…","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7713645735690100986","platform":"douyin","vid":"7713645735690100986","title":"高效率带球只需要两件事","tag":"足球","author":"北岛足球","dur":0,"cover":""},{"id":"dy7711297135995538698","platform":"douyin","vid":"7711297135995538698","title":"远距离长传怎么踢？一招教你发力！ 很多人长传踢不远、传不准 问题大多在发力顺序 跟着练，轻松…","tag":"足球","author":"重庆嘉乐加福足球俱乐部","dur":0,"cover":""},{"id":"dy7713489974985590163","platform":"douyin","vid":"7713489974985590163","title":"球霸级过人技巧","tag":"足球","author":"踢足球的王多鱼","dur":0,"cover":""},{"id":"dy7713459771915774426","platform":"douyin","vid":"7713459771915774426","title":"18中卫小郭","tag":"足球","author":"行远体育F90","dur":0,"cover":""},{"id":"dy7703517780943601594","platform":"douyin","vid":"7703517780943601594","title":"盘带老是过不去？","tag":"足球","author":"北岛足球","dur":0,"cover":""},{"id":"dy7710253896598435706","platform":"douyin","vid":"7710253896598435706","title":"接球成功率低怎么回事 怎么提升","tag":"足球","author":"北岛足球","dur":0,"cover":""},{"id":"dy7711187097461365931","platform":"douyin","vid":"7711187097461365931","title":"高效的过人只需简单的动作","tag":"足球","author":"北岛足球","dur":0,"cover":""},{"id":"dy7713378091322136187","platform":"douyin","vid":"7713378091322136187","title":"国内青训的孩子还是需要做好防守训练","tag":"足球","author":"戴琳","dur":0,"cover":""},{"id":"dy7712851377537791119","platform":"douyin","vid":"7712851377537791119","title":"高频轻触，激活脚踝，稳住身体 @中国足球小将吴探 @江杭 @W4C杨猛 @W4C奈特教练 @…","tag":"足球","author":"阿旭⚽️","dur":0,"cover":""},{"id":"dy7711675237985566538","platform":"douyin","vid":"7711675237985566538","title":"足球场上的语言信号 你不是一个人在战斗，如何向你的队友传递信号","tag":"足球","author":"Ma教练在中国(UEFA A)","dur":0,"cover":""},{"id":"dy7708661894416615845","platform":"douyin","vid":"7708661894416615845","title":"一对一防守，别再急着伸脚","tag":"足球","author":"阿珺AI-露露","dur":0,"cover":""},{"id":"dy7712467464604633576","platform":"douyin","vid":"7712467464604633576","title":"勇敢顽强 作风硬朗 男子汉的血性 性格娘软弱者不适合这种高对抗的运动项目！","tag":"足球","author":"态度决定一切！","dur":0,"cover":""},{"id":"dy7711414440964508963","platform":"douyin","vid":"7711414440964508963","title":"邝兆镭个人集锦 U17世界杯中国VS摩洛哥","tag":"足球","author":"K12体育","dur":0,"cover":""},{"id":"dy7711686700711305192","platform":"douyin","vid":"7711686700711305192","title":"青少年1v1对抗的本质","tag":"足球","author":"会踢球的体能师","dur":0,"cover":""},{"id":"dy7710876297811053875","platform":"douyin","vid":"7710876297811053875","title":"为什么你的前插总是跑不过后卫？前锋前插教学","tag":"足球","author":"Koto⚽","dur":0,"cover":""},{"id":"dy7710601153839659770","platform":"douyin","vid":"7710601153839659770","title":"Slobodan Rusimovic：我不是最好的教练，但我是用心做事的教练。对我来说，孩子…","tag":"足球","author":"","dur":0,"cover":""},{"id":"dy7711180628759455625","platform":"douyin","vid":"7711180628759455625","title":"梅西假射真扣，一招直接晃开防守！⚽️ 学会这招假射真扣，去野球场很轻松就能完成突破","tag":"足球","author":"爱爆射的李教练","dur":0,"cover":""},{"id":"dy7711308662849902585","platform":"douyin","vid":"7711308662849902585","title":"弧线高球 你兄弟还不会弧线高球长传吗？","tag":"足球","author":"足球熊指导","dur":0,"cover":""},{"id":"dy7709718096701874533","platform":"douyin","vid":"7709718096701874533","title":"八人制中后卫 正好刷到@体育奇才⚽️ 的视频，跟教练平时说的一样，大家看看这个防守还算合格吗…","tag":"足球","author":"卷球的禾禾（大连是冠军）","dur":0,"cover":""},{"id":"dy7710306209669418937","platform":"douyin","vid":"7710306209669418937","title":"防守占位要有层次","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7710570362605554987","platform":"douyin","vid":"7710570362605554987","title":"《后场出球拆解》","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7710177785750261011","platform":"douyin","vid":"7710177785750261011","title":"潇洒哥：慌啥子嘛，慢慢来","tag":"其他","author":"英超联赛","dur":0,"cover":""},{"id":"dy7710092203250621818","platform":"douyin","vid":"7710092203250621818","title":"足球小课堂：边线接球的细节","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7710195997901221722","platform":"douyin","vid":"7710195997901221722","title":"中场必备七种转身技巧","tag":"足球","author":"Lw正","dur":0,"cover":""},{"id":"dy7708742128436893553","platform":"douyin","vid":"7708742128436893553","title":"足球实战小课堂：中后卫带球的原则","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7709352727217976831","platform":"douyin","vid":"7709352727217976831","title":"你跑空挡他不传球，下次还接应他吗？","tag":"足球","author":"足球赵博士专注野球30年","dur":0,"cover":""},{"id":"dy7709767698313415945","platform":"douyin","vid":"7709767698313415945","title":"凌晨一点十五，董老师发了六条不许 凌晨一点十五，董老师在群里敲了六条临场纠错，六条里四条写的…","tag":"足球","author":"武汉特战队（足球俱乐部）官方号","dur":0,"cover":""},{"id":"dy7709428465871237562","platform":"douyin","vid":"7709428465871237562","title":"传完球，别站着看","tag":"足球","author":"阿珺AI-露露","dur":0,"cover":""},{"id":"dy7709843379491753243","platform":"douyin","vid":"7709843379491753243","title":"《拆解中国足球小将大之字任意球》","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7709091999386832147","platform":"douyin","vid":"7709091999386832147","title":"足球技巧系列【第106期】 面对比自己强壮的对手如何赢下足球场上的身体对抗","tag":"足球","author":"涨球","dur":0,"cover":""},{"id":"dy7709151770886951266","platform":"douyin","vid":"7709151770886951266","title":"激活前庭，稳住重心。平衡感知到位，动作才能随心。 @中国足球小将吴探 @江杭 @W4C奈特教…","tag":"足球","author":"阿旭⚽️","dur":0,"cover":""},{"id":"dy7708691520907529491","platform":"douyin","vid":"7708691520907529491","title":"战术解析：06/07欧冠半决赛，卡卡大闹梦剧场","tag":"足球","author":"绿茵观察","dur":0,"cover":""},{"id":"dy7708758388091522345","platform":"douyin","vid":"7708758388091522345","title":"小懿父子761/5000天 到5000天时能进化到什么程度？ 小懿持续在进化，最近明显感觉大…","tag":"其他","author":"小懿父子的5000天","dur":0,"cover":""},{"id":"dy7708822789000708857","platform":"douyin","vid":"7708822789000708857","title":"训练要有追求","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7708337111874719019","platform":"douyin","vid":"7708337111874719019","title":"这球当年让我看呆了！妥妥的卡位反抢教科书！","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7708373753949171791","platform":"douyin","vid":"7708373753949171791","title":"30秒教新手三个穿裆过人技巧！","tag":"足球","author":"昆明纵横足球俱乐部","dur":0,"cover":""},{"id":"dy7708057635660528506","platform":"douyin","vid":"7708057635660528506","title":"清醒理智，德才兼备。 杨希聪明就聪明在，他永远知道什么时候该做什么样的事情，才是对球队最有利…","tag":"其他","author":"评述员韦杰","dur":0,"cover":""},{"id":"dy7702081796011326207","platform":"douyin","vid":"7702081796011326207","title":"8人制3-3-1阵型怎么踢？","tag":"足球","author":"足球队管理大师","dur":0,"cover":""},{"id":"dy7708001451268648561","platform":"douyin","vid":"7708001451268648561","title":"李昊炎又一个巴萨进球","tag":"足球","author":"梅粉","dur":0,"cover":""},{"id":"dy7680390877357783153","platform":"douyin","vid":"7680390877357783153","title":"足球小课堂：短距离界外球的发球技巧","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7707570010399942057","platform":"douyin","vid":"7707570010399942057","title":"七人制踢中峰，别一没球，就往回跑","tag":"足球","author":"阿珺AI-露露","dur":0,"cover":""},{"id":"dy7707626748023786786","platform":"douyin","vid":"7707626748023786786","title":"《角球打法教学》","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7707236534763703590","platform":"douyin","vid":"7707236534763703590","title":"你认为这是不是c罗最帅的一次倒挂金钩？","tag":"足球","author":"小飞聊球","dur":0,"cover":""},{"id":"dy7707264257390015139","platform":"douyin","vid":"7707264257390015139","title":"训练分享 Over the River Split the Line & Finish On…","tag":"足球","author":"Coach.B","dur":0,"cover":""},{"id":"dy7707550380892827776","platform":"douyin","vid":"7707550380892827776","title":"优雅永不过时！！齐玄宗的一部编年史","tag":"足球","author":"暴躁小马","dur":0,"cover":""},{"id":"dy7707173153705184677","platform":"douyin","vid":"7707173153705184677","title":"踢球别再球到哪，人挤到哪","tag":"足球","author":"阿珺AI-露露","dur":0,"cover":""},{"id":"dy7707174664593820962","platform":"douyin","vid":"7707174664593820962","title":"战术板解析系列 | 2023英超：赖斯一防五教学","tag":"足球","author":"Foot Studio","dur":0,"cover":""},{"id":"dy7707202788169682230","platform":"douyin","vid":"7707202788169682230","title":"所以在你心中谁最帅？","tag":"足球","author":"英超联赛","dur":0,"cover":""},{"id":"dy7707181143510060314","platform":"douyin","vid":"7707181143510060314","title":"足球实用技术教学","tag":"足球","author":"辣马希鸭","dur":0,"cover":""},{"id":"dy7706837063429131520","platform":"douyin","vid":"7706837063429131520","title":"战术板解析系列 | 2003西甲：大罗假动作完成破门","tag":"足球","author":"Foot Studio","dur":0,"cover":""},{"id":"dy7706585275740261683","platform":"douyin","vid":"7706585275740261683","title":"W4C个体训练课 四种转身训练，假射幅度要做大，才可以提高变向成功率 @中国足球小将吴探 @…","tag":"足球","author":"W4C徐智佳","dur":0,"cover":""},{"id":"dy7706500006869585161","platform":"douyin","vid":"7706500006869585161","title":"《如何合理利用空间》","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7706511442384239333","platform":"douyin","vid":"7706511442384239333","title":"带球最怕的，从来不是第一个防守人","tag":"足球","author":"珧蓝足球塾","dur":0,"cover":""},{"id":"dy7706092456210664714","platform":"douyin","vid":"7706092456210664714","title":"战术板解析系列 | 2010东亚杯：国足抗韩反击","tag":"足球","author":"Foot Studio","dur":0,"cover":""},{"id":"dy7706406966646807976","platform":"douyin","vid":"7706406966646807976","title":"停球不是目的，拿到空间才是。 @中国足球小将吴探 @江杭 @W4C奈特教练 @W4C杨猛 @…","tag":"足球","author":"阿旭⚽️","dur":0,"cover":""},{"id":"dy7705187806125325924","platform":"douyin","vid":"7705187806125325924","title":"过人没变化？不知道怎么调动防守队员？那你一定要学会马修斯过人","tag":"足球","author":"vv足球","dur":0,"cover":""},{"id":"dy7689783481216795994","platform":"douyin","vid":"7689783481216795994","title":"#足球#长传球#足球教学#北京#足球私教","tag":"足球","author":"Lw正","dur":0,"cover":""},{"id":"dy7703580190521978875","platform":"douyin","vid":"7703580190521978875","title":"八人制边后卫怎么踢？ 八人制边后卫怎么踢？","tag":"足球","author":"足球队管理大师","dur":0,"cover":""},{"id":"dy7704476315022839247","platform":"douyin","vid":"7704476315022839247","title":"足球盘带技巧教学 想让你的盘带更灵活、控球更自信吗？💪 跟着教练一步一步练习，提高球感、脚…","tag":"足球","author":"教练.西潘Sipan","dur":0,"cover":""},{"id":"dy7704241691977460453","platform":"douyin","vid":"7704241691977460453","title":"胡教练足球教学从0到1第九期，帮助大家找到适合自己的足球场上位置","tag":"足球","author":"胡迪傲（胡教练）","dur":0,"cover":""},{"id":"dy7703904404496114378","platform":"douyin","vid":"7703904404496114378","title":"高空球如何停球？这四个细节值得收藏！","tag":"足球","author":"陈同学","dur":0,"cover":""},{"id":"dy7704251233489521970","platform":"douyin","vid":"7704251233489521970","title":"《对面一直控球怎么办》 比赛中总是被对面遛的可以好好看看这期","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7703792318189124082","platform":"douyin","vid":"7703792318189124082","title":"日本足球青训日式运控1v1过人技术教学","tag":"足球","author":"不二教练（运控版）","dur":0,"cover":""},{"id":"dy7704225883415445369","platform":"douyin","vid":"7704225883415445369","title":"東陽带你之-突破取消拉回-左右调度 突破取消拉回与左右调度如何练习？ 一镜到底 @远晟足球俱…","tag":"足球","author":"远晟东阳","dur":0,"cover":""},{"id":"dy7704190027785746890","platform":"douyin","vid":"7704190027785746890","title":"小孩可以 中登也可以 中年人也可以做的爆发力训练","tag":"足球","author":"喝茶不喝酒","dur":0,"cover":""},{"id":"dy7703501837094141690","platform":"douyin","vid":"7703501837094141690","title":"脚弓传球","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7703890223688780538","platform":"douyin","vid":"7703890223688780538","title":"#足球 #传球 #配合 #三角形 #足球教学","tag":"足球","author":"北岛足球","dur":0,"cover":""},{"id":"dy7703978326318140681","platform":"douyin","vid":"7703978326318140681","title":"W4C个体训练 核心控制训练，提高球场对抗表现 @中国足球小将吴探 @W4C裴柯宇 @W4C…","tag":"足球","author":"W4C徐智佳","dur":0,"cover":""},{"id":"dy7677746043564310129","platform":"douyin","vid":"7677746043564310129","title":"@DOU+小助手 @抖音小助手 @AI智能小助手","tag":"足球","author":"Xx.colin","dur":0,"cover":""},{"id":"dy7703849934868614415","platform":"douyin","vid":"7703849934868614415","title":"为啥西班牙青训过人这么练？你说这个逻辑有没有道理？ 用假动作（跨步沉肩、单车步）骗重心；高效…","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7703909977043801002","platform":"douyin","vid":"7703909977043801002","title":"#随便发发而已","tag":"其他","author":"🪩","dur":0,"cover":""},{"id":"dy7574354362262616393","platform":"douyin","vid":"7574354362262616393","title":"红牌无疑！","tag":"其他","author":"画中有画","dur":0,"cover":""},{"id":"dy7703867450391088411","platform":"douyin","vid":"7703867450391088411","title":"《八人制331怎么踢》","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7607082194741835746","platform":"douyin","vid":"7607082194741835746","title":"中国足球小将教练杨世麟(大连赢路)：逆足脚发力小窍门 逆足脚发不上力量，很大原因是因为上半身…","tag":"足球","author":"","dur":0,"cover":""},{"id":"dy7703582178727477347","platform":"douyin","vid":"7703582178727477347","title":"不在于射门力量，而在于第一脚停球。 @江杭 @W4C奈特教练 @W4C杨猛 @W4C杜教练 …","tag":"足球","author":"阿旭⚽️","dur":0,"cover":""},{"id":"dy7703541408220646682","platform":"douyin","vid":"7703541408220646682","title":"《八人制前锋踢法》","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7703125387034758443","platform":"douyin","vid":"7703125387034758443","title":"《八人制中后卫》 这期来自粉丝投稿，想学什么欢迎打在评论区","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7703074875258228002","platform":"douyin","vid":"7703074875258228002","title":"战术板解析系列 | 2022英超：德布劳内1防3教学","tag":"足球","author":"Foot Studio","dur":0,"cover":""},{"id":"dy7701709468660810169","platform":"douyin","vid":"7701709468660810169","title":"三种传输方式讲解","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7702738920430056297","platform":"douyin","vid":"7702738920430056297","title":"再看这个过人还是很有冲击力","tag":"足球","author":"Lei","dur":0,"cover":""},{"id":"dy7702334458746446159","platform":"douyin","vid":"7702334458746446159","title":"985 C罗帽子戏法 小舞跳起来🕺🕺 沙特联第12轮，利雅得胜利5-3拉斯永恒，C罗在6…","tag":"足球","author":"Evergreen","dur":0,"cover":""},{"id":"dy7684870123036156907","platform":"douyin","vid":"7684870123036156907","title":"足球课堂第三期：胸部停球","tag":"足球","author":"聚祥体育（足球青训）","dur":0,"cover":""},{"id":"dy7701560050129633907","platform":"douyin","vid":"7701560050129633907","title":"1v1防守怎么做？","tag":"足球","author":"要开心的踢球","dur":0,"cover":""},{"id":"dy7702048793391035620","platform":"douyin","vid":"7702048793391035620","title":"教女朋友彩虹起球","tag":"足球","author":"蓝白列车（足球&身体能力训练）","dur":0,"cover":""},{"id":"dy7701918912614583587","platform":"douyin","vid":"7701918912614583587","title":"战术板解析系列 | 2019中超联赛：蒿俊闵长途奔袭送助攻","tag":"足球","author":"Foot Studio","dur":0,"cover":""},{"id":"dy7701964610580008201","platform":"douyin","vid":"7701964610580008201","title":"「Vibe知识大赏」《八人制边前卫》 兄弟们久等了，边前卫来了@抖音科技","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7701830143966941618","platform":"douyin","vid":"7701830143966941618","title":"#踢足球的乐趣","tag":"足球","author":"昊炎大姨和田老玉批发","dur":0,"cover":""},{"id":"dy7701880699389797366","platform":"douyin","vid":"7701880699389797366","title":"犯规是一问学问。 8进4淘汰赛，巴萨1:3不敌马竞。 李昊炎在球队上半场0:2落后的情况下，…","tag":"足球","author":"董路","dur":0,"cover":""},{"id":"dy7701571912996097316","platform":"douyin","vid":"7701571912996097316","title":"「Vibe知识大赏」《八人制中场》 八人制的中场该怎么踢？这期视频给你答疑解惑@抖音科技","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7701544870452124507","platform":"douyin","vid":"7701544870452124507","title":"1v1不敢做动作？看这里！","tag":"足球","author":"汇信运控球","dur":0,"cover":""},{"id":"dy7699839350816787731","platform":"douyin","vid":"7699839350816787731","title":"4后卫链式防守练习 蓝色代表4后卫，练习开始4名后卫随着球的方向移动。每次移动或返回4名后卫…","tag":"足球","author":"SeKi酱足球社⚽","dur":0,"cover":""},{"id":"dy7701191046394819450","platform":"douyin","vid":"7701191046394819450","title":"美女教练教你怎么护球","tag":"足球","author":"小徐老师","dur":0,"cover":""},{"id":"dy7700321730287504691","platform":"douyin","vid":"7700321730287504691","title":"边锋的选择·下 ｜边锋没球的时候：内收，还是站宽？","tag":"足球","author":"LLL","dur":0,"cover":""},{"id":"dy7700929401743065017","platform":"douyin","vid":"7700929401743065017","title":"让自己得到控球权的三种实用卡位","tag":"足球","author":"活蹦乱跳的体育老师","dur":0,"cover":""},{"id":"dy7699882436654591972","platform":"douyin","vid":"7699882436654591972","title":"#足球 #足球专项训练 #青训足球教练","tag":"足球","author":"隔壁老狼","dur":0,"cover":""},{"id":"dy7700813338166562083","platform":"douyin","vid":"7700813338166562083","title":"「Vibe知识大赏」《八人制边后卫》 八人制的边后卫该怎么踢？@抖音科技","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7694606965439502747","platform":"douyin","vid":"7694606965439502747","title":"#足球 #足球教学 #角球#足球青训 #角球破门","tag":"足球","author":"Lw正","dur":0,"cover":""},{"id":"dy7699888179645882767","platform":"douyin","vid":"7699888179645882767","title":"心无旁骛，专注执教。持续努力，沉淀专业能力，一步一步提升自己。 @中国足球小将吴探 @江杭 …","tag":"足球","author":"阿旭⚽️","dur":0,"cover":""},{"id":"dy7698438093921078582","platform":"douyin","vid":"7698438093921078582","title":"W4C个体训练课 神经训练。运动量不大，但是做完一身汗。 @中国足球小将吴探 @江杭 @W4…","tag":"足球","author":"W4C徐智佳","dur":0,"cover":""},{"id":"dy7688555836579007716","platform":"douyin","vid":"7688555836579007716","title":"弱足一直很差？5步教你练出来 很多人踢球最大的问题，不是没有弱足，而是根本不敢用弱足。 盘带…","tag":"足球","author":"沉浸足球","dur":0,"cover":""},{"id":"dy7698316423159991587","platform":"douyin","vid":"7698316423159991587","title":"战术板解析系列 | 2010国家德比：巴萨Tiki-Taka","tag":"足球","author":"Foot Studio","dur":0,"cover":""},{"id":"dy7696125508543104425","platform":"douyin","vid":"7696125508543104425","title":"此球只应天上有 人间哪得几回闻 纵使被嘲笑千万次 也未曾放弃一次","tag":"足球","author":"永远的CR7","dur":0,"cover":""},{"id":"dy7697184211213126963","platform":"douyin","vid":"7697184211213126963","title":"为什么孩子总是一拿球就被逼死？ 因为缺了“接球前观察”用脑踢球第一季完结版篇","tag":"足球","author":"陪Allen涨球","dur":0,"cover":""},{"id":"dy7698346528306103281","platform":"douyin","vid":"7698346528306103281","title":"常用的球感小连招，连续组合盘带基本功 今天触球你坚持了多久，油炸丸子前推L后拉","tag":"足球","author":"范范@俊佑","dur":0,"cover":""},{"id":"dy7690428645596758891","platform":"douyin","vid":"7690428645596758891","title":"解决青少年足球“扎堆”必会动作 高水平青少年比赛高阶动作：脚底踩球接身体后撤","tag":"足球","author":"72号杜","dur":0,"cover":""},{"id":"dy7697593659286015993","platform":"douyin","vid":"7697593659286015993","title":"克鲁伊夫吗","tag":"足球","author":"NJR.久伴(冲7000)","dur":0,"cover":""},{"id":"dy7698574941641280811","platform":"douyin","vid":"7698574941641280811","title":"vibe知识大赏 | 《弱队打强队》 第一次尝试自己配音，如有不适请见谅：）","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7698541573583211791","platform":"douyin","vid":"7698541573583211791","title":"带你看懂足球｜中场接应 接球前怎么跑，才能让队友传得过来、自己接完还能向前？从摆脱封线、提前…","tag":"足球","author":"足球考古局","dur":0,"cover":""},{"id":"dy7698279875883121531","platform":"douyin","vid":"7698279875883121531","title":"基本功能力训练","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7698316966792546937","platform":"douyin","vid":"7698316966792546937","title":"每天分享一个球感训练（3） 贵在坚持 重在重复","tag":"足球","author":"踢足球的巧克力🍫","dur":0,"cover":""},{"id":"dy7698157476404072035","platform":"douyin","vid":"7698157476404072035","title":"海湾杯中国U16一次很好的进攻转换！","tag":"其他","author":"李东宸（马冬梅）","dur":0,"cover":""},{"id":"dy7676149394501520229","platform":"douyin","vid":"7676149394501520229","title":"踢球不能太实在","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7697206510878739754","platform":"douyin","vid":"7697206510878739754","title":"边后卫位置专项训练 重心跟不上的原因有可能是动作不对","tag":"足球","author":"许小龙-足球训练营","dur":0,"cover":""},{"id":"dy7697282754577341297","platform":"douyin","vid":"7697282754577341297","title":"拒绝老年痴呆 练练大脑🧠让自己思维还能跟得上社会发展","tag":"足球","author":"中国足球小将吴探","dur":0,"cover":""},{"id":"dy7698102610515053875","platform":"douyin","vid":"7698102610515053875","title":"中场的影子与时机｜球到脚下之前，题已经解完了 选位——身边没人却接不到球，因为你站在前锋的影…","tag":"足球","author":"LLL","dur":0,"cover":""},{"id":"dy7696944736992578866","platform":"douyin","vid":"7696944736992578866","title":"动作不用多，能过掉人就够了","tag":"足球","author":"北岛足球","dur":0,"cover":""},{"id":"dy7697910013906338981","platform":"douyin","vid":"7697910013906338981","title":"吕孟洋比赛分析","tag":"足球","author":"塞尔维亚青训联盟","dur":0,"cover":""},{"id":"dy7697527207660489993","platform":"douyin","vid":"7697527207660489993","title":"vibe知识大赏 | 《边后卫踢法》 为什么别人的边后卫能做到攻防一体？","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7696810454634971785","platform":"douyin","vid":"7696810454634971785","title":"接球四个不要的坏习惯！你是否存在？","tag":"足球","author":"陈同学","dur":0,"cover":""},{"id":"dy7696763262348240378","platform":"douyin","vid":"7696763262348240378","title":"分享超实用的足球运球高阶训练法✨ 今天再给大家整理分享一套拉玛西亚不同难度的运控球练习方法，…","tag":"足球","author":"爱爆射的李教练","dur":0,"cover":""},{"id":"dy7697567242129369161","platform":"douyin","vid":"7697567242129369161","title":"不能忽视的三个球场实用技巧！欢迎补充～","tag":"足球","author":"陈同学","dur":0,"cover":""},{"id":"dy7697313912987728818","platform":"douyin","vid":"7697313912987728818","title":"凯凯的比赛集锦，海湾杯，U16国少队对阵卡塔尔，凯凯首发出战，助攻队友进球，踢了65分钟被换…","tag":"足球","author":"辉子老董讲球","dur":0,"cover":""},{"id":"dy7692053940183026959","platform":"douyin","vid":"7692053940183026959","title":"杜埃实用过人动作分享","tag":"足球","author":"小罗小郭","dur":0,"cover":""},{"id":"dy7697098163538103579","platform":"douyin","vid":"7697098163538103579","title":"vibe知识大赏 | 《中卫踢法》 为什么你踢中卫总防不住前锋？","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7675683062138588416","platform":"douyin","vid":"7675683062138588416","title":"足球身体训练计划【第73周】 别让脚踝毁了你的膝盖，崴脚后的黄金强化训练","tag":"足球","author":"涨球","dur":0,"cover":""},{"id":"dy7692371730119001338","platform":"douyin","vid":"7692371730119001338","title":"足球小课堂：用后卫的思维击败后卫","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7695354022576147578","platform":"douyin","vid":"7695354022576147578","title":"足球小课堂：无人接应的处理方法","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7695615457054756139","platform":"douyin","vid":"7695615457054756139","title":"过人过不去总被断？试试攻击防守球员的前脚 过人不是一味地拼速度！面对防守球员，学会攻击他的前…","tag":"足球","author":"沉浸足球","dur":0,"cover":""},{"id":"dy7696896119053572840","platform":"douyin","vid":"7696896119053572840","title":"严师出高徒","tag":"其他","author":"面朝大海啊","dur":0,"cover":""},{"id":"dy7691235298625244452","platform":"douyin","vid":"7691235298625244452","title":"不同长传脚法区别在哪？4种长传脚型展示教学，应对不同实战场景","tag":"足球","author":"小桔不吃晃","dur":0,"cover":""},{"id":"dy7696775207930973478","platform":"douyin","vid":"7696775207930973478","title":"带球比空跑更有杀伤力，盘点上帝之子卡卡的八大碾压式进球","tag":"足球","author":"足球传声筒","dur":0,"cover":""},{"id":"dy7684127470253902006","platform":"douyin","vid":"7684127470253902006","title":"足球新手别乱学过人！先把这5个动作练熟， 足球新手刚开始踢球，不要急着学一堆花里胡哨的过人动…","tag":"足球","author":"沉浸足球","dur":0,"cover":""},{"id":"dy7696592617237003642","platform":"douyin","vid":"7696592617237003642","title":"要有提前做决策的能力","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7696114409668726713","platform":"douyin","vid":"7696114409668726713","title":"足球小课堂：单刀成功率统计","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7685240095780685243","platform":"douyin","vid":"7685240095780685243","title":"第一脚任意球","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7695805016703094058","platform":"douyin","vid":"7695805016703094058","title":"vibe知识大赏 | 《无球跑动》 为什么你们球队进攻总依赖个人能力？","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7695675598739475747","platform":"douyin","vid":"7695675598739475747","title":"vibe知识大赏 | 《三步学会后场出球》 为什么你的球队后场只会开大脚？","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7695972641269648678","platform":"douyin","vid":"7695972641269648678","title":"vibe知识大赏 | 《边路进攻》 为啥你兄弟在边路进攻毫无威胁？","tag":"足球","author":"体育奇才⚽️","dur":0,"cover":""},{"id":"dy7695661770580887906","platform":"douyin","vid":"7695661770580887906","title":"脚下功底要扎实，头脑思路要清晰。 @中国足球小将吴探 @江杭 @W4C奈特教练 @W4C杨猛…","tag":"足球","author":"阿旭⚽️","dur":0,"cover":""},{"id":"dy7696167718608735539","platform":"douyin","vid":"7696167718608735539","title":"【小将视频复盘会】转换时支点中锋背身回做的重要性","tag":"足球","author":"中国足球小将","dur":0,"cover":""},{"id":"dy7429639930101419323","platform":"douyin","vid":"7429639930101419323","title":"小小李昊炎 刚来小将就被董哥挖坑🤭","tag":"足球","author":"绿矾（足球小将+重庆铜梁龙）","dur":0,"cover":""},{"id":"dy7695405433231013305","platform":"douyin","vid":"7695405433231013305","title":"Slobodan Rusimovic：让我们一起学习一些运球技巧吧。从一星难度到四星难度。 …","tag":"足球","author":"","dur":0,"cover":""},{"id":"dy7696023217969985107","platform":"douyin","vid":"7696023217969985107","title":"边路-单车内跨过人！技术使用源于选择 选择源于观察！","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7695625761893403939","platform":"douyin","vid":"7695625761893403939","title":"中国男足惨败伊朗 2019年亚洲杯四分之一决赛：中国0-3伊朗，三次低级失误暴露中国足球的落…","tag":"足球","author":"WK足球频道","dur":0,"cover":""},{"id":"dy7696096581547817450","platform":"douyin","vid":"7696096581547817450","title":"2014热身赛4粒进球，充分体现着比赛要求的立竿见影！","tag":"足球","author":"董路","dur":0,"cover":""},{"id":"dy7696045398691333029","platform":"douyin","vid":"7696045398691333029","title":"练得多=基本功好≠有未来","tag":"足球","author":"小满教足球","dur":0,"cover":""},{"id":"dy7650750908791328035","platform":"douyin","vid":"7650750908791328035","title":"球员逆足全套训练教程完整拆解","tag":"足球","author":"涨球啦","dur":0,"cover":""},{"id":"dy7695967883608148303","platform":"douyin","vid":"7695967883608148303","title":"2014队“几个很少“ 需要改善","tag":"足球","author":"董路","dur":0,"cover":""},{"id":"dy7348728838236425513","platform":"douyin","vid":"7348728838236425513","title":"胸部停球","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7662631473837583994","platform":"douyin","vid":"7662631473837583994","title":"停球总乱飞？吃透这四种停球，比赛随便用！ 总在比赛里停球失误、一停就飞、压力下不敢接球？ 其…","tag":"足球","author":"沉浸足球","dur":0,"cover":""},{"id":"dy7624345854987504937","platform":"douyin","vid":"7624345854987504937","title":"学踢球，这个处理空中球的技术必不可少","tag":"足球","author":"奥匹足球世界","dur":0,"cover":""},{"id":"dy7657202174711139635","platform":"douyin","vid":"7657202174711139635","title":"胸部停球细节 贴合实战胸部停球的三个细节要点","tag":"足球","author":"Zeno","dur":0,"cover":""},{"id":"dy7695335243289243505","platform":"douyin","vid":"7695335243289243505","title":"上海咖辉FC（寒假营招募·塞尔维亚体系）：3个运控技巧｜咖辉FC","tag":"足球","author":"","dur":0,"cover":""},{"id":"dy7695670572969168128","platform":"douyin","vid":"7695670572969168128","title":"长传总是踢不高踢不准？6处细节一次性讲透，帮你成为长传球大师","tag":"足球","author":"小桔不吃晃","dur":0,"cover":""},{"id":"dy7695841622214397235","platform":"douyin","vid":"7695841622214397235","title":"W4C个体训练 小球员过人总丢球，别急着怪技术，身体控制才是底层系统。W4C个体训练开发身体…","tag":"足球","author":"W4C徐智佳","dur":0,"cover":""},{"id":"dy7668512260196732187","platform":"douyin","vid":"7668512260196732187","title":"1V1 变向专项训练私教课完整版","tag":"足球","author":"涨球啦","dur":0,"cover":""},{"id":"dy7694931792499393610","platform":"douyin","vid":"7694931792499393610","title":"中井健介Nakai Kensuke：身体朝向就是假动作！正体突破，防守人根本猜不到你要去哪","tag":"足球","author":"","dur":0,"cover":""},{"id":"dy7695017624825262144","platform":"douyin","vid":"7695017624825262144","title":"足球运动员居家核心训练｜9个动作提升运动表现","tag":"足球","author":"下雨河","dur":0,"cover":""},{"id":"dy7695397550899770275","platform":"douyin","vid":"7695397550899770275","title":"足球场上的控球后卫 太吓人了","tag":"足球","author":"三好徹","dur":0,"cover":""},{"id":"dy7694610177530170089","platform":"douyin","vid":"7694610177530170089","title":"足球防守别乱伸脚！教你抓住最佳抢断时机 为什么防守时一伸脚，就容易被对手过掉？ 关键不是一味…","tag":"足球","author":"沉浸足球","dur":0,"cover":""},{"id":"dy7694617340595506467","platform":"douyin","vid":"7694617340595506467","title":"足球技巧系列【第99期】 为什么你的1v1总被一步过？德甲首位亚洲队长职业 1v1 防守教学","tag":"足球","author":"涨球","dur":0,"cover":""},{"id":"dy7694715465972734458","platform":"douyin","vid":"7694715465972734458","title":"防守要有不放弃的态度","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7694056850577411455","platform":"douyin","vid":"7694056850577411455","title":"帕斯的跑位","tag":"足球","author":"梅什么不可能Messi下班儿","dur":0,"cover":""},{"id":"dy7693395967857446011","platform":"douyin","vid":"7693395967857446011","title":"又被鼓楼严父批了，幸好头发多，不然要秃了 ，天天踢，天天被骂，足球真的是孩子抗挫教育必不可缺…","tag":"足球","author":"鼓楼老大老二⚽","dur":0,"cover":""},{"id":"dy7684193566024928518","platform":"douyin","vid":"7684193566024928518","title":"射门假动作专项训练私教课完整版","tag":"足球","author":"涨球啦","dur":0,"cover":""},{"id":"dy7693180206760375795","platform":"douyin","vid":"7693180206760375795","title":"#足球 #足球技巧 #青少年足球训练 #顶级射手","tag":"足球","author":"君君要进球","dur":0,"cover":""},{"id":"dy7692782055821741350","platform":"douyin","vid":"7692782055821741350","title":"要球别只用喊，加上这四个手势","tag":"足球","author":"东昇足球","dur":0,"cover":""},{"id":"dy7692779990966305939","platform":"douyin","vid":"7692779990966305939","title":"掌握逆足射门支撑脚、触球部位、身体姿态核心细节","tag":"足球","author":"小庄🇨🇳2018天才雄狮U9","dur":0,"cover":""},{"id":"dy7691923757028402425","platform":"douyin","vid":"7691923757028402425","title":"V字1v1护球⚽调整支撑脚，稳住持球 🚀青少年1v1持球对抗干货｜V字护球训练。 ⭐核心是…","tag":"足球","author":"足球加油站","dur":0,"cover":""},{"id":"dy7691938618918597810","platform":"douyin","vid":"7691938618918597810","title":"队务视角指导小将跑位的时机","tag":"足球","author":"辉子老董讲球","dur":0,"cover":""},{"id":"dy7692012944086912291","platform":"douyin","vid":"7692012944086912291","title":"脚踝“欠费”，倒霉的是膝盖！足球基本功之踝关节训练","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7691914880928744063","platform":"douyin","vid":"7691914880928744063","title":"2016，这踢得也太好了！","tag":"足球","author":"董路","dur":0,"cover":""},{"id":"dy7688331395668851603","platform":"douyin","vid":"7688331395668851603","title":"技术训练，护球⚽️","tag":"足球","author":"戴琳","dur":0,"cover":""},{"id":"dy7689640173030875977","platform":"douyin","vid":"7689640173030875977","title":"日本足球青训基本功1v1防守技术教学","tag":"足球","author":"不二教练（运控版）","dur":0,"cover":""},{"id":"dy7688421031568868985","platform":"douyin","vid":"7688421031568868985","title":"个人防守","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7689166298261700282","platform":"douyin","vid":"7689166298261700282","title":"防守细节讲解","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7690260368577203578","platform":"douyin","vid":"7690260368577203578","title":"防守原则讲解","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7690683508133634491","platform":"douyin","vid":"7690683508133634491","title":"不要随便伸脚","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7688262913068453155","platform":"douyin","vid":"7688262913068453155","title":"足球实用技术教学","tag":"足球","author":"辣马希鸭","dur":0,"cover":""},{"id":"dy7687685848728932273","platform":"douyin","vid":"7687685848728932273","title":"卡卡大罗","tag":"其他","author":"眼镜蛇སྦྲུལ་","dur":0,"cover":""},{"id":"dy7685752630187322362","platform":"douyin","vid":"7685752630187322362","title":"Slobodan Rusimovic：让我们解锁一些新的运球技巧。从简单到困难。 提高孩子的…","tag":"足球","author":"","dur":0,"cover":""},{"id":"dy7685226440421858451","platform":"douyin","vid":"7685226440421858451","title":"把球赶到围抢陷阱里，前锋不要直线抢球","tag":"足球","author":"蓝白列车（足球&身体能力训练）","dur":0,"cover":""},{"id":"dy7683318658546400166","platform":"douyin","vid":"7683318658546400166","title":"中国足球小将-定位球战术-大之字 中国足球小将-定位球战术-大之字-动画 根据欢乐岛杯绝杀多…","tag":"足球","author":"球场拆招","dur":0,"cover":""},{"id":"dy7683171538421453478","platform":"douyin","vid":"7683171538421453478","title":"中国足球小将-角球战术-纽卡斯尔 已发布纽卡斯尔，塞维利亚和大之字，感兴趣的朋友可以去主页看…","tag":"足球","author":"球场拆招","dur":0,"cover":""},{"id":"dy7682625064067501312","platform":"douyin","vid":"7682625064067501312","title":"中场大师必备控球（下集）🔥学会脚下生风，过人如入无人之境 中场大师都在练的核心控球技巧⚽ …","tag":"足球","author":"重庆嘉乐加福足球俱乐部","dur":0,"cover":""},{"id":"dy7681984556026711305","platform":"douyin","vid":"7681984556026711305","title":"中场必学的4种转身，你会几种？","tag":"足球","author":"许小龙","dur":0,"cover":""},{"id":"dy7675248485512332273","platform":"douyin","vid":"7675248485512332273","title":"30秒拆解前锋三大破门跑位 李教练的30秒干货来啦！直接拆解三大破门跑位👇 ✨背身场景 假…","tag":"足球","author":"爱爆射的李教练","dur":0,"cover":""},{"id":"dy7673011478975205622","platform":"douyin","vid":"7673011478975205622","title":"球霸级过人技巧","tag":"足球","author":"踢足球的王多鱼","dur":0,"cover":""},{"id":"dy7671643723024944435","platform":"douyin","vid":"7671643723024944435","title":"2016年龄段暑假营1v1训练","tag":"足球","author":"王楚足球俱乐部","dur":0,"cover":""},{"id":"dy7671648982045749739","platform":"douyin","vid":"7671648982045749739","title":"髋踝灵活训练 @朱传尧 @W4C许铎 @W4C SPARQ学院-莫阿马 @阿旭⚽️ @W4C…","tag":"足球","author":"W4C徐智佳","dur":0,"cover":""},{"id":"dy7670740175353580827","platform":"douyin","vid":"7670740175353580827","title":"足球实用技术教学","tag":"足球","author":"辣马希鸭","dur":0,"cover":""},{"id":"dy7667242049113144000","platform":"douyin","vid":"7667242049113144000","title":"足球训练中的一些小细节","tag":"足球","author":"绿茵逐风","dur":0,"cover":""},{"id":"dy7664579182344595328","platform":"douyin","vid":"7664579182344595328","title":"防守卡位系列：原地防守卡位基础教学，先压低重心扎稳底盘，腿部蓄力，对手启动瞬间爆发锁身位，解…","tag":"足球","author":"足球臭皮匠私教-肖教练","dur":0,"cover":""},{"id":"dy7667147920416300529","platform":"douyin","vid":"7667147920416300529","title":"边后卫位置训练","tag":"足球","author":"许小龙-足球训练营","dur":0,"cover":""},{"id":"dy7644936694387725979","platform":"douyin","vid":"7644936694387725979","title":"单车牛尾巴技巧","tag":"足球","author":"阿翔教足球","dur":0,"cover":""},{"id":"dy7660166246431722771","platform":"douyin","vid":"7660166246431722771","title":"别再随意带球了！脚内侧和脚外侧适应场景完全不一样","tag":"足球","author":"小郝带你踢球","dur":0,"cover":""},{"id":"dy7663430951938116891","platform":"douyin","vid":"7663430951938116891","title":"足球技术训练计划【第62周】 国外足球教学博主三步教会胸部停球","tag":"足球","author":"涨球","dur":0,"cover":""},{"id":"dy7666491733655571727","platform":"douyin","vid":"7666491733655571727","title":"边路摆脱射门，横向内切衔接兜射 @中国足球小将吴探 @朱传尧 @W4C许铎 @W4C SPA…","tag":"足球","author":"W4C徐智佳","dur":0,"cover":""},{"id":"dy7666031117056609588","platform":"douyin","vid":"7666031117056609588","title":"足球技巧系列【第92期】 知名足球教学博主揭秘内切射门要点","tag":"足球","author":"涨球","dur":0,"cover":""},{"id":"dy7665228623783842742","platform":"douyin","vid":"7665228623783842742","title":"野球场小妙招：内跨单车两种方向变化！","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7663424960995940593","platform":"douyin","vid":"7663424960995940593","title":"足球小课堂：1对1防守的方法","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7655288021965177777","platform":"douyin","vid":"7655288021965177777","title":"REBUILD 11 首次触球细节处理","tag":"足球","author":"爱踢球的十一号","dur":0,"cover":""},{"id":"dy7662787656518094134","platform":"douyin","vid":"7662787656518094134","title":"先对抗后拿球 @中国足球小将吴探 @朱传尧 @W4C许铎 @W4C SPARQ学院-莫阿马 …","tag":"足球","author":"W4C徐智佳","dur":0,"cover":""},{"id":"dy7660079463842263401","platform":"douyin","vid":"7660079463842263401","title":"我宣布 马修斯是足球界最伟大的动作 我甚至不想加之一 太多动作都是由马修斯这个基础动作衍生而…","tag":"足球","author":"寻找NAKAMURA","dur":0,"cover":""},{"id":"dy7660367812141092150","platform":"douyin","vid":"7660367812141092150","title":"整个词儿算啥？能讲透45度炸和小高球的全网只有鳄哥。 @鳄哥王德发","tag":"足球","author":"小鳄哥","dur":0,"cover":""},{"id":"dy7660654059435339519","platform":"douyin","vid":"7660654059435339519","title":"细节！ vs摩洛哥，法国队打进的第二粒进球源自一个后场界外球……","tag":"足球","author":"董路","dur":0,"cover":""},{"id":"dy7660150385465995654","platform":"douyin","vid":"7660150385465995654","title":"更快的V字拉球变向，一个小细节帮你更快完成变向 更快的拉球变向，但对支撑脚要求更高。","tag":"足球","author":"蓝白列车（足球&身体能力训练）","dur":0,"cover":""},{"id":"dy7637814829075418383","platform":"douyin","vid":"7637814829075418383","title":"【足球】5个超实用的实战过人技巧，看完在野球场直接就能用！","tag":"足球","author":"感受足球","dur":0,"cover":""},{"id":"dy7659252417577654227","platform":"douyin","vid":"7659252417577654227","title":"#足球 #足球的魅力 #足球的魅力远远超过你的想象 #日本足球 #日本足球青训","tag":"足球","author":"雪姐的樱花足球笔记","dur":0,"cover":""},{"id":"dy7659293424864054562","platform":"douyin","vid":"7659293424864054562","title":"足球实用技术教学","tag":"足球","author":"辣马希鸭","dur":0,"cover":""},{"id":"dy7658914314983627867","platform":"douyin","vid":"7658914314983627867","title":"值得收藏的五大常用脚法","tag":"足球","author":"陈同学","dur":0,"cover":""},{"id":"dy7654194901337031138","platform":"douyin","vid":"7654194901337031138","title":"20个一组做2-3组，把步频和爆发力练起来","tag":"足球","author":"足球少年黄永坚","dur":0,"cover":""},{"id":"dy7657753101533122943","platform":"douyin","vid":"7657753101533122943","title":"当对手进攻，你距离球比较远无法上抢的时候，你应该做的就是：跟住离你最近的那个前插的对手！你甚…","tag":"足球","author":"董路","dur":0,"cover":""},{"id":"dy7657140352884739328","platform":"douyin","vid":"7657140352884739328","title":"一脚射门教学，掌握顶级球员终结技巧","tag":"足球","author":"东昇足球","dur":0,"cover":""},{"id":"dy7654957076493437668","platform":"douyin","vid":"7654957076493437668","title":"边路内切变向 从边路内切变向时，不能用“1、2、变向”这样的节奏，这样很容易被对手识破，要在…","tag":"足球","author":"雪姐的樱花足球笔记","dur":0,"cover":""},{"id":"dy7655544277108400100","platform":"douyin","vid":"7655544277108400100","title":"守门员提高球性球感的训练方式","tag":"足球","author":"“最强门神”门将训练营","dur":0,"cover":""},{"id":"dy7654992242666474779","platform":"douyin","vid":"7654992242666474779","title":"七种足坛射门终结核心技巧","tag":"足球","author":"东昇足球","dur":0,"cover":""},{"id":"dy7623830551557235173","platform":"douyin","vid":"7623830551557235173","title":"【我叫他同向单车】 日本职业球员，日本踢球孩子都会…我们的孩子也要会…参考一下","tag":"足球","author":"尼卡Liu","dur":0,"cover":""},{"id":"dy7653803926991390321","platform":"douyin","vid":"7653803926991390321","title":"跑步0基础专项训练 弓箭步走优化跑姿跑态，强化步幅及抬腿送髋，提升身体稳定性","tag":"足球","author":"平谷星河体育运动俱乐部","dur":0,"cover":""},{"id":"dy7642904828011712933","platform":"douyin","vid":"7642904828011712933","title":"足球小课堂：L拉球+回拉技巧","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7640395594510979689","platform":"douyin","vid":"7640395594510979689","title":"守门员四个接球细节","tag":"足球","author":"Wu.崖子🍂","dur":0,"cover":""},{"id":"dy7651621460728925482","platform":"douyin","vid":"7651621460728925482","title":"5种完全合法的守门员作弊阴招","tag":"足球","author":"东昇足球","dur":0,"cover":""},{"id":"dy7653364149338066203","platform":"douyin","vid":"7653364149338066203","title":"足球实用技术教学","tag":"足球","author":"辣马希鸭","dur":0,"cover":""},{"id":"dy7639294558816435961","platform":"douyin","vid":"7639294558816435961","title":"足球小课堂：中锋禁区拿球后的调整步数","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7652654470538562862","platform":"douyin","vid":"7652654470538562862","title":"日本足球青训技术教学","tag":"足球","author":"辣马希鸭","dur":0,"cover":""},{"id":"dy7652317038618152202","platform":"douyin","vid":"7652317038618152202","title":"外脚背扣球，护球到安全侧，杜绝丢球","tag":"足球","author":"东昇足球","dur":0,"cover":""},{"id":"dy7652598991686798642","platform":"douyin","vid":"7652598991686798642","title":"足球运动员必须掌握的3种传球","tag":"足球","author":"东昇足球","dur":0,"cover":""},{"id":"dy7648607965226959589","platform":"douyin","vid":"7648607965226959589","title":"如何在对抗后还能稳定加速","tag":"足球","author":"刘浩然 -速度学院","dur":0,"cover":""},{"id":"dy7647679432135560498","platform":"douyin","vid":"7647679432135560498","title":"足球青训技术教学","tag":"足球","author":"辣马希鸭","dur":0,"cover":""},{"id":"dy7640452673947252938","platform":"douyin","vid":"7640452673947252938","title":"来不了恒大足校，那就先在家跟着西班牙外籍教练———法拉冈，熟悉一下门将的训练吧！","tag":"足球","author":"恒足学校","dur":0,"cover":""},{"id":"dy7651980722114398564","platform":"douyin","vid":"7651980722114398564","title":"足球启动步就是跑步起跑，怎么跑步就怎么带球","tag":"足球","author":"蓝白列车（足球&身体能力训练）","dur":0,"cover":""},{"id":"dy7651187441168157988","platform":"douyin","vid":"7651187441168157988","title":"荷兰队，就看德容后置，和那位大神的欧洲杯踢法一样！","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7384396463280819508","platform":"douyin","vid":"7384396463280819508","title":"#足球 #守门员训练 #门将 #足球训练系列","tag":"足球","author":"宋振瑜","dur":0,"cover":""},{"id":"dy7648684073535318626","platform":"douyin","vid":"7648684073535318626","title":"练起来，运用到实战中","tag":"足球","author":"内豪","dur":0,"cover":""},{"id":"dy7649278414301531407","platform":"douyin","vid":"7649278414301531407","title":"才发现，维尼修斯是真会过人，各种套路破包夹的人还能差？","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7639402961488595835","platform":"douyin","vid":"7639402961488595835","title":"@刘凯源👑 你的兄弟也挺猛！","tag":"足球","author":"不会踢球","dur":0,"cover":""},{"id":"dy7637086267905215770","platform":"douyin","vid":"7637086267905215770","title":"“送髋”和“不送髋”区别有多大？","tag":"足球","author":"北体汤老师","dur":0,"cover":""},{"id":"dy7642718000181047982","platform":"douyin","vid":"7642718000181047982","title":"那些常常容易被忽视… 却能让跑、跳大幅PB的重要部位🦵就摆在这啦！！一周2～3次，坚持下来…","tag":"足球","author":"刘致玮！","dur":0,"cover":""},{"id":"dy7647363012626693038","platform":"douyin","vid":"7647363012626693038","title":"中井健介Nakai Kensuke：如何在背神状态下调整到零点位置 中井教练教你如何在背身状…","tag":"足球","author":"","dur":0,"cover":""},{"id":"dy7647092498784121003","platform":"douyin","vid":"7647092498784121003","title":"不是哥们，怎么来真的啊！？ 今天敢让我单挑韦世豪王钰栋，明天是不是就该__？","tag":"足球","author":"花式足球克里斯","dur":0,"cover":""},{"id":"dy7647102098848353551","platform":"douyin","vid":"7647102098848353551","title":"真是选择大于努力啊哈哈哈","tag":"足球","author":"足球、津明","dur":0,"cover":""},{"id":"dy7646677933087761841","platform":"douyin","vid":"7646677933087761841","title":"小金子牛逼！小金子这几年的对抗越来越猛了 牛逼👍","tag":"足球","author":"服哥聊足球","dur":0,"cover":""},{"id":"dy7632786030059343142","platform":"douyin","vid":"7632786030059343142","title":"我们练的是杂技，不是足球 真正的基本功，不是你脚上的花活有多漂亮，而是在快节奏、高压力下，你…","tag":"足球","author":"老丁陪娃踢球","dur":0,"cover":""},{"id":"dy7642723073750384058","platform":"douyin","vid":"7642723073750384058","title":"想要学好射门找峰少，你不仅能学好射门、最重要的是可以提升你踢球的信心！","tag":"足球","author":"张毅峰（峰少）","dur":0,"cover":""},{"id":"dy7645867089043183796","platform":"douyin","vid":"7645867089043183796","title":"极致球感，藏在枯燥的重复里（把简单练到极致，就是顶级球感）","tag":"足球","author":"夕云儿","dur":0,"cover":""},{"id":"dy7645645434761445094","platform":"douyin","vid":"7645645434761445094","title":"守门员球感","tag":"足球","author":"少年强FC","dur":0,"cover":""},{"id":"dy7635622322469386751","platform":"douyin","vid":"7635622322469386751","title":"他有的不仅仅是技术！ 石门五小乔治的一次攻守转换。","tag":"足球","author":"董路","dur":0,"cover":""},{"id":"dy7644736528128135675","platform":"douyin","vid":"7644736528128135675","title":"足球小课堂：卡住对手的抢断路线","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7644414483556863270","platform":"douyin","vid":"7644414483556863270","title":"都说萨利巴有历史级的控球稳定性，眼见为实，你觉得能排第几？","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7613623639465215867","platform":"douyin","vid":"7613623639465215867","title":"值得收藏的5种射门脚型特写。","tag":"足球","author":"三点伴足球","dur":0,"cover":""},{"id":"dy7642764790611948666","platform":"douyin","vid":"7642764790611948666","title":"🎯低平球抽射远角（技术讲解） ✅ 四个要点： 1️⃣ 身体朝向 射门时支撑脚和髋部转向目标…","tag":"足球","author":"🦒足球宝鉴","dur":0,"cover":""},{"id":"dy7634054845259241979","platform":"douyin","vid":"7634054845259241979","title":"如何轻巧的打出一脚40米以上的长传球！","tag":"足球","author":"张毅峰（峰少）","dur":0,"cover":""},{"id":"dy7620617339055527547","platform":"douyin","vid":"7620617339055527547","title":"足球小课堂：长传球的标准动作","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7612967077342798513","platform":"douyin","vid":"7612967077342798513","title":"六种基础过人动作，一起练起来吧！","tag":"足球","author":"坤佳体育陈教练","dur":0,"cover":""},{"id":"dy7643285091225366771","platform":"douyin","vid":"7643285091225366771","title":"过人成功率100%的动作 学会这个动作，过人成功率接近百分百","tag":"足球","author":"恺兄弟","dur":0,"cover":""},{"id":"dy7615192186153391205","platform":"douyin","vid":"7615192186153391205","title":"足球小课堂：一对一防守技巧，小刺步干扰","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7640320985812860539","platform":"douyin","vid":"7640320985812860539","title":"#日本足球青训 #日本足球的启示 #足球青训 #日本足球 #日本足球萌娃","tag":"足球","author":"黄金时代·鹏程记录","dur":0,"cover":""},{"id":"dy7641150992482012593","platform":"douyin","vid":"7641150992482012593","title":"足球小课堂：脚面弹球技巧","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7639982359802903929","platform":"douyin","vid":"7639982359802903929","title":"3种必学射门技巧。","tag":"足球","author":"三点伴足球","dur":0,"cover":""},{"id":"dy7639935731351244070","platform":"douyin","vid":"7639935731351244070","title":"球感差？跟着职业球员练这几个动作就够了 是不是总觉得球不听使唤？一拿球就紧张？过人总被断？这…","tag":"足球","author":"重庆嘉乐加福足球俱乐部","dur":0,"cover":""},{"id":"dy7639333424256487353","platform":"douyin","vid":"7639333424256487353","title":"邱教练：场上练足球场下卷起来","tag":"足球","author":"玉昆未来之星","dur":0,"cover":""},{"id":"dy7640736712112475434","platform":"douyin","vid":"7640736712112475434","title":"11岁皇马小将私教课-接球变身专项完整版","tag":"足球","author":"涨球啦","dur":0,"cover":""},{"id":"dy7638493950182286754","platform":"douyin","vid":"7638493950182286754","title":"天眼？","tag":"足球","author":"足球袁宋","dur":0,"cover":""},{"id":"dy7638055229375794442","platform":"douyin","vid":"7638055229375794442","title":"如何看到别人看不到的传球","tag":"足球","author":"东昇足球","dur":0,"cover":""},{"id":"dy7634118898798890291","platform":"douyin","vid":"7634118898798890291","title":"为什么奥利塞的过人看着就高级？他的球风到底是哪种？","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7633981501860781046","platform":"douyin","vid":"7633981501860781046","title":"Messi Skill","tag":"足球","author":"足球教练沙龙","dur":0,"cover":""},{"id":"dy7619217090104282374","platform":"douyin","vid":"7619217090104282374","title":"马内这招过人，我改良后更简单实用了！","tag":"足球","author":"杨Coach","dur":0,"cover":""},{"id":"dy7627684120986222705","platform":"douyin","vid":"7627684120986222705","title":"足球小课堂：沉肩、单车、油炸丸子的使用场景","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7627518087101517562","platform":"douyin","vid":"7627518087101517562","title":"就是这个突破能让你瞬间明白手臂的作用","tag":"足球","author":"不会守门的王教练","dur":0,"cover":""},{"id":"dy7627450808661669733","platform":"douyin","vid":"7627450808661669733","title":"我要不要告诉教练我听见了他的心声😀","tag":"足球","author":"足球、津明","dur":0,"cover":""},{"id":"dy7625016703365287219","platform":"douyin","vid":"7625016703365287219","title":"西甲大结局了？莱万替补登场“被动绝杀”，巴萨客场2-1十人马竞7分领跑积分榜","tag":"足球","author":"新爱体育","dur":0,"cover":""},{"id":"dy7624358439616083556","platform":"douyin","vid":"7624358439616083556","title":"1V1动作的应用场景","tag":"足球","author":"足球教练沙龙","dur":0,"cover":""},{"id":"dy7612089057355083078","platform":"douyin","vid":"7612089057355083078","title":"把防守人跑懵的技巧 | 横向跑位 这种跑位的核心优势就是无论防守人跟不跟你，你都有解决的办法","tag":"足球","author":"沉浸足球","dur":0,"cover":""},{"id":"dy7622933293419483839","platform":"douyin","vid":"7622933293419483839","title":"一个小细节帮助你坠肩踩步推球更有效果！","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7599195523111857315","platform":"douyin","vid":"7599195523111857315","title":"SPARQ@足球小将吴探 @江杭 @W4C奈特教练 @W4C杜教练 @W4C小范 @W4C许…","tag":"足球","author":"阿旭⚽️","dur":0,"cover":""},{"id":"dy7592915210290299313","platform":"douyin","vid":"7592915210290299313","title":"足球技术训练计划【第44周】 欧洲青训私教如何教“基本功”？从基础动作到场景应用9步拆解沉肩…","tag":"足球","author":"涨球","dur":0,"cover":""},{"id":"dy7591098073398819429","platform":"douyin","vid":"7591098073398819429","title":"一周就可以学会的外脚背","tag":"足球","author":"足球、津明","dur":0,"cover":""},{"id":"dy7590706332958864869","platform":"douyin","vid":"7590706332958864869","title":"一周就可以学会的铲球.","tag":"足球","author":"足球、津明","dur":0,"cover":""},{"id":"dy7588121128297884261","platform":"douyin","vid":"7588121128297884261","title":"一周就能学会的过人技巧？","tag":"足球","author":"足球、津明","dur":0,"cover":""},{"id":"dy7583863972174138682","platform":"douyin","vid":"7583863972174138682","title":"跟着教练提升足球技能","tag":"足球","author":"诸星团足球世界","dur":0,"cover":""},{"id":"dy7588468254872596389","platform":"douyin","vid":"7588468254872596389","title":"一个月包你颠球上50😀","tag":"足球","author":"足球、津明","dur":0,"cover":""},{"id":"dy7581745517148163334","platform":"douyin","vid":"7581745517148163334","title":"横拉外切这么做再加单车两个方向过人都有了 你要怎么防？","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7579657322545335567","platform":"douyin","vid":"7579657322545335567","title":"过人技巧训练：第七周","tag":"足球","author":"起进","dur":0,"cover":""},{"id":"dy7574729361237712979","platform":"douyin","vid":"7574729361237712979","title":"背身后拉这么做才能更好的过人哟 你兄弟学会了吗？","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7573648107804626083","platform":"douyin","vid":"7573648107804626083","title":"三种盘带技巧","tag":"足球","author":"运动管家","dur":0,"cover":""},{"id":"dy7572494987510985350","platform":"douyin","vid":"7572494987510985350","title":"我来踢野球就是为了凑齐52张红牌召唤神龙的！","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7567038251249936320","platform":"douyin","vid":"7567038251249936320","title":"三种背身过人技巧","tag":"足球","author":"运动管家","dur":0,"cover":""},{"id":"dy7566544755564245227","platform":"douyin","vid":"7566544755564245227","title":"答应我 最后一招一定谨慎使用！","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7560289199380958524","platform":"douyin","vid":"7560289199380958524","title":"田径女孩·刘彦希NO1（14岁版）：跑步千万别练这几个动作，否则你会远离跑步伤痛","tag":"其他","author":"","dur":0,"cover":""},{"id":"dy7566209919339236667","platform":"douyin","vid":"7566209919339236667","title":"✊五个练习，让你的控球更稳，带球更有节奏⚽️ 1️⃣ 单脚内外侧带球 2️⃣ 滚球＋触球控制…","tag":"足球","author":"🦒足球宝鉴","dur":0,"cover":""},{"id":"dy7566292163719002019","platform":"douyin","vid":"7566292163719002019","title":"外拨内扣过人技巧","tag":"足球","author":"运动管家","dur":0,"cover":""},{"id":"dy7564774825286192433","platform":"douyin","vid":"7564774825286192433","title":"杭州市队足球体能专项训练","tag":"足球","author":"刘浩然 -速度学院","dur":0,"cover":""},{"id":"dy7552160612299836711","platform":"douyin","vid":"7552160612299836711","title":"技术动作细节分解","tag":"足球","author":"爱踢球的十一号","dur":0,"cover":""},{"id":"dy7556801822267542842","platform":"douyin","vid":"7556801822267542842","title":"3个练习提升你的带球（速度和转身）⚡️ （3个安全侧控球，让球远离防守）","tag":"足球","author":"🦒足球宝鉴","dur":0,"cover":""},{"id":"dy7564667594789424442","platform":"douyin","vid":"7564667594789424442","title":"2020年，杨晨指导的一次小将训练课 估计杨晨指导也没想到带过这么多国少队员吧😂","tag":"足球","author":"绿矾（足球小将+重庆铜梁龙）","dur":0,"cover":""},{"id":"dy7563351548437433658","platform":"douyin","vid":"7563351548437433658","title":"坐球细节","tag":"足球","author":"徐亮","dur":0,"cover":""},{"id":"dy7558111124848233766","platform":"douyin","vid":"7558111124848233766","title":"学习日本 “贴球控球”！3 个动作让足球粘脚不丢球 想让足球粘脚？学习日本 “贴球控球”，先…","tag":"足球","author":"足球教练克鲁伊夫","dur":0,"cover":""},{"id":"dy7550940987342753078","platform":"douyin","vid":"7550940987342753078","title":"第三人战术","tag":"足球","author":"王楚","dur":0,"cover":""},{"id":"dy7544585795336834342","platform":"douyin","vid":"7544585795336834342","title":"足球过人技巧","tag":"足球","author":"TKfootball","dur":0,"cover":""},{"id":"dy7541993862609882427","platform":"douyin","vid":"7541993862609882427","title":"南京合肥w4c个体训练课9月3日开始长期开课，长期招募南京合肥本地优秀教练员，主页添加联系方…","tag":"足球","author":"江杭","dur":0,"cover":""},{"id":"dy7541784497298787625","platform":"douyin","vid":"7541784497298787625","title":"学会滚翻能避免或减轻90%的足球受伤","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7536949991231737123","platform":"douyin","vid":"7536949991231737123","title":"如何在足球场上跑的更快，姿势/练习","tag":"足球","author":"东昇足球","dur":0,"cover":""},{"id":"dy7540509510385945894","platform":"douyin","vid":"7540509510385945894","title":"球感日Ep.5 价值极高的动作，记得保持耐心","tag":"足球","author":"足球日HOT","dur":0,"cover":""},{"id":"dy7537988008907263284","platform":"douyin","vid":"7537988008907263284","title":"速率和肌耐训练","tag":"足球","author":"Ryan⚽️成都2014","dur":0,"cover":""},{"id":"dy7540641854141009190","platform":"douyin","vid":"7540641854141009190","title":"5种背身停球摆脱训练,U7-U11小中班课程招生中","tag":"足球","author":"天津恒骏•魏教练","dur":0,"cover":""},{"id":"dy7540675772320599323","platform":"douyin","vid":"7540675772320599323","title":"内马尔招牌摆脱","tag":"足球","author":"Yellow教练教足球","dur":0,"cover":""},{"id":"dy7459966364824915200","platform":"douyin","vid":"7459966364824915200","title":"“五转四练” 拿走！","tag":"足球","author":"董路","dur":0,"cover":""},{"id":"dy7539903227857374500","platform":"douyin","vid":"7539903227857374500","title":"穆斯塔法·董 足球比赛中的五转","tag":"足球","author":"辉子老董讲球","dur":0,"cover":""},{"id":"dy7538373164821548348","platform":"douyin","vid":"7538373164821548348","title":"五个基础练习，带你提升基本功","tag":"足球","author":"明宇之星足球俱乐部","dur":0,"cover":""},{"id":"dy7538990740132056377","platform":"douyin","vid":"7538990740132056377","title":"足球小课堂：利用对手盲区摆脱压迫","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7538935478445133095","platform":"douyin","vid":"7538935478445133095","title":"#足球技巧 #足球教学 #控球训练 #足球训练 #少儿足球","tag":"足球","author":"十一爱踢球🇨🇳","dur":0,"cover":""},{"id":"dy7538569626981485860","platform":"douyin","vid":"7538569626981485860","title":"百分之五十抢球可以运用的方式","tag":"足球","author":"山洞里的石头人","dur":0,"cover":""},{"id":"dy7538034298353487162","platform":"douyin","vid":"7538034298353487162","title":"真正的武林高手，从来都是从修炼内功开始。要发好任意球，难的不是脚法，而是面对嘈杂的赛场，怎么…","tag":"足球","author":"Luka在英国","dur":0,"cover":""},{"id":"dy7531405723163692348","platform":"douyin","vid":"7531405723163692348","title":"咖辉爱踢球（寒假营招募版·塞尔维亚体系）：5种背身接球转身｜实用技巧","tag":"足球","author":"","dur":0,"cover":""},{"id":"dy7536840209141370166","platform":"douyin","vid":"7536840209141370166","title":"2015-2016年龄段防守训练，强度、侵略性","tag":"足球","author":"王楚","dur":0,"cover":""},{"id":"dy7535701931499605305","platform":"douyin","vid":"7535701931499605305","title":"足球基本功训练，步伐身体协调性训练","tag":"足球","author":"GODZ金子","dur":0,"cover":""},{"id":"dy7534537888781815100","platform":"douyin","vid":"7534537888781815100","title":"日本教练示范身体协调性基本功 反复但不重复 每次高桥教练都会把动作反复做给队员们看，却不是一…","tag":"足球","author":"上海朝日FC运控带球","dur":0,"cover":""},{"id":"dy7535005569472597302","platform":"douyin","vid":"7535005569472597302","title":"小邝帮你纠正踢球崴脚 踢球的崴脚问题，小邝带你做训练。","tag":"足球","author":"陈斌-专注运动康复26年","dur":0,"cover":""},{"id":"dy7534292047617002810","platform":"douyin","vid":"7534292047617002810","title":"看，他接球、转身、射门一气呵成！足球如炮弹般呼啸着冲向球门，那股力量，仿佛能冲破一切阻碍。","tag":"足球","author":"小7足球⚽️","dur":0,"cover":""},{"id":"dy7533106664124239167","platform":"douyin","vid":"7533106664124239167","title":"节奏与无规律的方向变化","tag":"足球","author":"4231","dur":0,"cover":""},{"id":"dy7532348712770374970","platform":"douyin","vid":"7532348712770374970","title":"压迫下的停球后的衔接…","tag":"足球","author":"keyoyi","dur":0,"cover":""},{"id":"dy7532357133233327398","platform":"douyin","vid":"7532357133233327398","title":"细节决定成败！好的教练才能让你成为好的球员！","tag":"足球","author":"老李爸爸爱足球","dur":0,"cover":""},{"id":"dy7531371877244357928","platform":"douyin","vid":"7531371877244357928","title":"脚弓射门不同踢法","tag":"足球","author":"成都中年人","dur":0,"cover":""},{"id":"dy7531175014181145915","platform":"douyin","vid":"7531175014181145915","title":"哈兰德与范戴克的重量级较量，每一个细节都不能放过","tag":"足球","author":"不会守门的王教练","dur":0,"cover":""},{"id":"dy7468979305553333544","platform":"douyin","vid":"7468979305553333544","title":"k7连招教学（真人实操版）","tag":"足球","author":"法国足球甲级联赛","dur":0,"cover":""},{"id":"dy7531696087162162470","platform":"douyin","vid":"7531696087162162470","title":"只教你最实用的比赛技术！欢迎报名《李昱衡深圳特训营》！","tag":"足球","author":"老李爸爸爱足球","dur":0,"cover":""},{"id":"dy7530630822342135049","platform":"douyin","vid":"7530630822342135049","title":"儿童足球训练 对抗运球三个等级， 第一个原地对抗保护 第二个移动对抗控球 第三个移动对抗控球…","tag":"足球","author":"儿童足球运动课程","dur":0,"cover":""},{"id":"dy7527159726820953370","platform":"douyin","vid":"7527159726820953370","title":"懂的人已经开始艾特了@Reece","tag":"足球","author":"soccerjunky","dur":0,"cover":""},{"id":"dy7527910403890089258","platform":"douyin","vid":"7527910403890089258","title":"学会了这招你打算用来过谁？","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7523047546936806699","platform":"douyin","vid":"7523047546936806699","title":"内跨推球是哪个球星的绝学？","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7521142432466832692","platform":"douyin","vid":"7521142432466832692","title":"踢足球千万不要这么练！","tag":"足球","author":"王艺博","dur":0,"cover":""},{"id":"dy7497160026688556338","platform":"douyin","vid":"7497160026688556338","title":"颠球零基础教学","tag":"足球","author":"沉浸足球","dur":0,"cover":""},{"id":"dy7520962175826447674","platform":"douyin","vid":"7520962175826447674","title":"⚽️后卫修炼手册📖","tag":"足球","author":"踢足球的康复师⚽️","dur":0,"cover":""},{"id":"dy7520587229983903022","platform":"douyin","vid":"7520587229983903022","title":"为什么要摆臂两圈？","tag":"足球","author":"张恩鸣","dur":0,"cover":""},{"id":"dy7520499951643479315","platform":"douyin","vid":"7520499951643479315","title":"所以第三种踩单车是。。。？","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7519411812955573543","platform":"douyin","vid":"7519411812955573543","title":"你说这种人烦不烦？","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7518682763395124516","platform":"douyin","vid":"7518682763395124516","title":"如果从现在开始 如果","tag":"足球","author":"足球AK哥","dur":0,"cover":""},{"id":"dy7517923619281620233","platform":"douyin","vid":"7517923619281620233","title":"实用的迎球反跑过人技巧","tag":"足球","author":"TKfootball","dur":0,"cover":""},{"id":"dy7518002264805068058","platform":"douyin","vid":"7518002264805068058","title":"#创作灵感 #同城 #青少年足球 #提高射门的能力#足球少年","tag":"足球","author":"花都弗格森体育","dur":0,"cover":""},{"id":"dy7515798277427580220","platform":"douyin","vid":"7515798277427580220","title":"一节课完美的掌握了颠球的方法，建议新手学员看完，可以学习到很多颠球的技巧！","tag":"足球","author":"张毅峰（峰少）","dur":0,"cover":""},{"id":"dy7517622058286042425","platform":"douyin","vid":"7517622058286042425","title":"#足球 #少儿足球 #足球训练 #足球教学 #足球青训","tag":"足球","author":"地导-竞枢足球","dur":0,"cover":""},{"id":"dy7515999778502741308","platform":"douyin","vid":"7515999778502741308","title":"4种技巧组合提升脚下速度⚡️","tag":"足球","author":"🦒足球宝鉴","dur":0,"cover":""},{"id":"dy7516606899951144207","platform":"douyin","vid":"7516606899951144207","title":"髋胯灵活性训练之“连续切停”","tag":"足球","author":"GingaMan","dur":0,"cover":""},{"id":"dy7516636246920154387","platform":"douyin","vid":"7516636246920154387","title":"天赋溢出屏幕🪄","tag":"足球","author":"新爱体育","dur":0,"cover":""},{"id":"dy7515980080985115962","platform":"douyin","vid":"7515980080985115962","title":"足球小课堂：让你的假射更加逼真","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7515814962142039350","platform":"douyin","vid":"7515814962142039350","title":"中国足球小将2012队2比1赫塔菲","tag":"足球","author":"辉子老董讲球","dur":0,"cover":""},{"id":"dy7514258142436379940","platform":"douyin","vid":"7514258142436379940","title":"跟莫德里奇学射门，这4个细节很实用！","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7512609097700314419","platform":"douyin","vid":"7512609097700314419","title":"#创作灵感 #同城 #基础球感 #足球初学者 #少儿足球","tag":"足球","author":"花都弗格森体育","dur":0,"cover":""},{"id":"dy7511699234027752764","platform":"douyin","vid":"7511699234027752764","title":"背身摆脱第二弹 利用身后扣球➕踩拉➕油炸丸子过人。1.注意扣球方向2.向身体里踩拉创造出更大…","tag":"足球","author":"⚽️青训coach赵","dur":0,"cover":""},{"id":"dy7509793482908011795","platform":"douyin","vid":"7509793482908011795","title":"端午节雨水比较多，可以居家训练一下这个","tag":"足球","author":"足球•小D","dur":0,"cover":""},{"id":"dy7510091474969627940","platform":"douyin","vid":"7510091474969627940","title":"大幅度提高你的灵敏度","tag":"足球","author":"会踢球的体能师","dur":0,"cover":""},{"id":"dy7509652386681752890","platform":"douyin","vid":"7509652386681752890","title":"足球1v1:八神滑步","tag":"足球","author":"GoalSkill虎哥","dur":0,"cover":""},{"id":"dy7497017254468144394","platform":"douyin","vid":"7497017254468144394","title":"不碰球的步伐基本功 在过人时原来是这么用 高桥教练说，第一个跨步一定要大一点，一是为了保护，…","tag":"足球","author":"上海朝日FC运控带球","dur":0,"cover":""},{"id":"dy7510006728827620635","platform":"douyin","vid":"7510006728827620635","title":"一个人，一面墙，提高基本功","tag":"足球","author":"维度|WEDO足球教练社","dur":0,"cover":""},{"id":"dy7508019595824925987","platform":"douyin","vid":"7508019595824925987","title":"@足球小将吴探 @阿旭⚽️ @江杭 @AIX义乌陈指导 @W4C杨猛 @66教练⚽ @小法教…","tag":"足球","author":"W4C杜教练","dur":0,"cover":""},{"id":"dy7507162063249198370","platform":"douyin","vid":"7507162063249198370","title":"2015-2016年龄段球员，1v8日常训练","tag":"足球","author":"王楚","dur":0,"cover":""},{"id":"dy7507493963595713844","platform":"douyin","vid":"7507493963595713844","title":"足球基本功训练《一》","tag":"足球","author":"男子汉-@","dur":0,"cover":""},{"id":"dy7504294150574279951","platform":"douyin","vid":"7504294150574279951","title":"足球髋关节灵活性练习","tag":"足球","author":"大鼻孔⚽️教练老屈","dur":0,"cover":""},{"id":"dy7504998817293684019","platform":"douyin","vid":"7504998817293684019","title":"随时随地练习这五个动作，让你成为控球大师⚽️⚽️","tag":"足球","author":"随缘杨教练","dur":0,"cover":""},{"id":"dy7506853235013995812","platform":"douyin","vid":"7506853235013995812","title":"六种基础过人动作","tag":"足球","author":"坤佳体育陈教练","dur":0,"cover":""},{"id":"dy7506759455304846630","platform":"douyin","vid":"7506759455304846630","title":"外跨步+反向牛尾巴 先以右跨步佯装向右突破，衔接反向牛尾巴变向完成突破。适用于边路1v1。","tag":"足球","author":"球场王者","dur":0,"cover":""},{"id":"dy7506009600836865343","platform":"douyin","vid":"7506009600836865343","title":"五个职业球员防守技巧.","tag":"足球","author":"洛奇","dur":0,"cover":""},{"id":"dy7493861842490641664","platform":"douyin","vid":"7493861842490641664","title":"#中国足球 #中国男足 #邝兆镭 #蒙太古杯 #u16国少队","tag":"足球","author":"明烨⚽","dur":0,"cover":""},{"id":"dy7506287687902530879","platform":"douyin","vid":"7506287687902530879","title":"当防守非常迫近 可以带球护球停假晃再转身 高桥教练说，保护不仅仅是为了不让迫近的防守第一时间…","tag":"足球","author":"上海朝日FC运控带球","dur":0,"cover":""},{"id":"dy7504231045659675930","platform":"douyin","vid":"7504231045659675930","title":"非常实用简单的过人技能","tag":"足球","author":"足球一条龙","dur":0,"cover":""},{"id":"dy7505970428159790370","platform":"douyin","vid":"7505970428159790370","title":"每日一练基本功","tag":"足球","author":"运动管家","dur":0,"cover":""},{"id":"dy7506045309923970338","platform":"douyin","vid":"7506045309923970338","title":"足球基本功之传球训练，脚内侧、脚背、后脚跟。","tag":"足球","author":"俺老孙来也","dur":0,"cover":""},{"id":"dy7496440717099781426","platform":"douyin","vid":"7496440717099781426","title":"「用手对抗指南」2 会不会用手，是区别专业和别专业的最低门槛，怎么用是关键@远晟X-日式运控…","tag":"足球","author":"爱踢球的赵教练","dur":0,"cover":""},{"id":"dy7497050704147615002","platform":"douyin","vid":"7497050704147615002","title":"足球小课堂：阿扎尔护球","tag":"足球","author":"追梦足球","dur":0,"cover":""},{"id":"dy7503516545848544566","platform":"douyin","vid":"7503516545848544566","title":"峰少训练营特色—极致运控训练的冰山一脚！","tag":"足球","author":"张毅峰（峰少）","dur":0,"cover":""},{"id":"dy7502043856624635172","platform":"douyin","vid":"7502043856624635172","title":"欢迎参加李昱衡《周末特训班》与《暑假特训营》，我们全力打造一个不逊于任何外教的本土青训品牌：…","tag":"足球","author":"老李爸爸爱足球","dur":0,"cover":""},{"id":"dy7501269909716897061","platform":"douyin","vid":"7501269909716897061","title":"福特必火！跟福特学控球逻辑，这里面门道可深！","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7497293650298293562","platform":"douyin","vid":"7497293650298293562","title":"内切1v1射门 瞎练","tag":"足球","author":"中国足球小将吴探","dur":0,"cover":""},{"id":"dy7491642814757932338","platform":"douyin","vid":"7491642814757932338","title":"没有20年的足球沉淀，说不出来这些话！ 欢迎全国各地小球员来武汉体育学院参加《五一特训营》，…","tag":"足球","author":"老李爸爸爱足球","dur":0,"cover":""},{"id":"dy7489466796051811635","platform":"douyin","vid":"7489466796051811635","title":"练熟带球节奏后，比赛中就能收放自如，突破进攻更犀利！想提升足球技术，这种训练必须得练！","tag":"足球","author":"ESC足球教练汇","dur":0,"cover":""},{"id":"dy7483459871644454181","platform":"douyin","vid":"7483459871644454181","title":"边路1v1的选择！ @抖音创作小助手 @DOU+小助手","tag":"足球","author":"刚子。","dur":0,"cover":""},{"id":"dy7486429709555846426","platform":"douyin","vid":"7486429709555846426","title":"踩单车的时候这两点需要注意！ @抖音创作小助手 @DOU+小助手","tag":"足球","author":"刚子。","dur":0,"cover":""},{"id":"dy7483107151922220347","platform":"douyin","vid":"7483107151922220347","title":"日本教练示范2种最基础的跨步 一样细节满满 踩单车和内跨步，是简单的球感练习，如何把动作做得…","tag":"足球","author":"上海朝日FC","dur":0,"cover":""},{"id":"dy7486099601175383332","platform":"douyin","vid":"7486099601175383332","title":"练好这三个动作，控球能力能超越大多数人","tag":"足球","author":"维度|WEDO足球教练社","dur":0,"cover":""},{"id":"dy7480195017533934882","platform":"douyin","vid":"7480195017533934882","title":"过人技巧","tag":"足球","author":"绿茵启蒙者（好物推荐）","dur":0,"cover":""},{"id":"dy7480918855372508451","platform":"douyin","vid":"7480918855372508451","title":"边路摆脱小技巧 学到就是赚到！","tag":"足球","author":"R迪的野球日记","dur":0,"cover":""},{"id":"dy7480466132017646888","platform":"douyin","vid":"7480466132017646888","title":"效率最高的足球基本功训练，每年小磨，三年大磨！ 随着身高力量的变化，基本功每年都要拿出一个月…","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7480421380035579193","platform":"douyin","vid":"7480421380035579193","title":"看到就是赚到，本事私教课的内容","tag":"足球","author":"尼卡Liu","dur":0,"cover":""},{"id":"dy7474822118568496403","platform":"douyin","vid":"7474822118568496403","title":"专业，细致，耐心，有爱，每节课都让孩子有收获，进步当然快！欢迎武汉和周边地区的小球员加入我们…","tag":"足球","author":"老李爸爸爱足球","dur":0,"cover":""},{"id":"dy7477253473529072896","platform":"douyin","vid":"7477253473529072896","title":"三年级哥哥给二年级弟弟上课，主动寻求身体对抗👍👍👍","tag":"足球","author":"谢波～湖南石门五小","dur":0,"cover":""},{"id":"dy7475655253367573798","platform":"douyin","vid":"7475655253367573798","title":"贵州赛区的最佳球员和最佳射手分别是贵阳宏兴的52号何思源、9号韦俊宇，奖品由官方运动品牌合作…","tag":"足球","author":"二零三四杯","dur":0,"cover":""},{"id":"dy7471595290278120756","platform":"douyin","vid":"7471595290278120756","title":"改变一个动作就可以改变过人的概率","tag":"足球","author":"足球唐秀卷","dur":0,"cover":""},{"id":"dy7468258249221918003","platform":"douyin","vid":"7468258249221918003","title":"5种油炸丸子组合连招，你会几种呢","tag":"足球","author":"GingaMan","dur":0,"cover":""},{"id":"dy7466419353223826747","platform":"douyin","vid":"7466419353223826747","title":"过年假期在家也闲不住，继续解锁新技能，就是为了玩儿","tag":"足球","author":"宋博轩","dur":0,"cover":""},{"id":"dy7466056735715839292","platform":"douyin","vid":"7466056735715839292","title":"过年假期在家也闲不住，继续解锁新技能，就是玩儿","tag":"足球","author":"宋博轩","dur":0,"cover":""},{"id":"dy7467932894128852265","platform":"douyin","vid":"7467932894128852265","title":"现代足球中的1v1，更多是进攻球员为下一步传控创造空间。需要节奏、重心晃动、脚下变化。","tag":"足球","author":"卷球er","dur":0,"cover":""},{"id":"dy7464641407639194891","platform":"douyin","vid":"7464641407639194891","title":"提高协调性以及脚步频率的训练方法","tag":"足球","author":"维度|WEDO足球教练社","dur":0,"cover":""},{"id":"dy7463497665049890082","platform":"douyin","vid":"7463497665049890082","title":"6个传球练习，提升你的足球技巧！ 六个高效的传球练习，帮助你提高足球传球和控球技能。从基础的…","tag":"足球","author":"维度|WEDO足球教练社","dur":0,"cover":""},{"id":"dy7460439563064937780","platform":"douyin","vid":"7460439563064937780","title":"【职业球员教你两个背身对抗小技巧】背身对抗时，面对对手的“贴身防守”，是不是感觉像被粘住一样…","tag":"足球","author":"上海足球青训","dur":0,"cover":""},{"id":"dy7458191513583881507","platform":"douyin","vid":"7458191513583881507","title":"前锋必会的3招，技术要求不高，实用好学！","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7454937481562131722","platform":"douyin","vid":"7454937481562131722","title":"提升球员在压力下的突破与推进技能训练 本次训练重点围绕如何在压力下有效地摆脱对手并推进球展开…","tag":"足球","author":"维度|WEDO足球教练社","dur":0,"cover":""},{"id":"dy7452261110058683689","platform":"douyin","vid":"7452261110058683689","title":"足球技术训练计划【第33周】 中场+前锋双人结伴90分钟训练计划，好快叫上你的球搭子练起来吧","tag":"足球","author":"涨球","dur":0,"cover":""},{"id":"dy7449785497464868153","platform":"douyin","vid":"7449785497464868153","title":"一对一识别防守队员 看着孩子们进步，踢得这么好，这么开心，我有点想我儿子了","tag":"足球","author":"中国足球小将吴探","dur":0,"cover":""},{"id":"dy7444399758149569833","platform":"douyin","vid":"7444399758149569833","title":"爱足球的男孩","tag":"足球","author":"老玩童","dur":0,"cover":""},{"id":"dy7443360636853128483","platform":"douyin","vid":"7443360636853128483","title":"小将2015队西班牙之行今晚迎来首场比赛 比赛时间北京时间21点整","tag":"足球","author":"辉子老董讲球","dur":0,"cover":""},{"id":"dy7440478544158838057","platform":"douyin","vid":"7440478544158838057","title":"现学现用的足球教学","tag":"足球","author":"源哥足球","dur":0,"cover":""},{"id":"dy7442185542495718708","platform":"douyin","vid":"7442185542495718708","title":"惊艳全场！成都一小学班级足球赛，男孩连过数人，完美复刻梅西名场面。","tag":"足球","author":"成都教育发布","dur":0,"cover":""},{"id":"dy7429654740692176169","platform":"douyin","vid":"7429654740692176169","title":"打好基础是关键 记得双击收藏要不找不到了哦","tag":"足球","author":"足球扛把子","dur":0,"cover":""},{"id":"dy7438755804087373071","platform":"douyin","vid":"7438755804087373071","title":"#创作灵感 #足球射门训练 #同城 #足球教学 ##足球动作教学","tag":"足球","author":"花都弗格森体育","dur":0,"cover":""},{"id":"dy7438557360148188450","platform":"douyin","vid":"7438557360148188450","title":"如何进行正确的射门练习","tag":"足球","author":"花都弗格森体育","dur":0,"cover":""},{"id":"dy7435798486378925339","platform":"douyin","vid":"7435798486378925339","title":"发力模式对了，技术训练效率会很高，并减少伤病","tag":"足球","author":"足球李阳阳","dur":0,"cover":""},{"id":"dy7434346022840700160","platform":"douyin","vid":"7434346022840700160","title":"#少儿足球基础训练 #一起踢球吧 #足球⚽ #控球训练 #球性练习","tag":"足球","author":"啊哈大龙教练","dur":0,"cover":""},{"id":"dy7432644167517392143","platform":"douyin","vid":"7432644167517392143","title":"#创作灵感 #足球青训 #少儿足球 #让每个爱足球的孩子有球踢 #ginga风火轮","tag":"足球","author":"花都弗格森体育","dur":0,"cover":""},{"id":"dy7434061424248294696","platform":"douyin","vid":"7434061424248294696","title":"#创作灵感 #足球基本功训练 #控球训练 #过人技巧 #足球小将","tag":"足球","author":"花都弗格森体育","dur":0,"cover":""},{"id":"dy7433635738270321979","platform":"douyin","vid":"7433635738270321979","title":"实战！斜后拉球再突破，避开防守直接伸脚抢断，元旦带球特训可学，日本教练来教学并解析实战用场景…","tag":"足球","author":"上海朝日FC运控带球","dur":0,"cover":""},{"id":"dy7433031285930528015","platform":"douyin","vid":"7433031285930528015","title":"射门训练细节讲解，提高你的射门力量。视频较长，请耐心观看","tag":"足球","author":"维度|WEDO足球教练社","dur":0,"cover":""},{"id":"dy7426311916076748032","platform":"douyin","vid":"7426311916076748032","title":"停球可以看出踢球水平吗？","tag":"足球","author":"足球张雨琦","dur":0,"cover":""},{"id":"dy7431048600634871078","platform":"douyin","vid":"7431048600634871078","title":"别管金球银球都得练球，《V拉进阶树》拿去，注意2个重点！","tag":"足球","author":"有用的足球课","dur":0,"cover":""},{"id":"dy7430291991532932389","platform":"douyin","vid":"7430291991532932389","title":"协调性训练，提高身体运动能力","tag":"足球","author":"维度|WEDO足球教练社","dur":0,"cover":""},{"id":"dy7428920244728548620","platform":"douyin","vid":"7428920244728548620","title":"如何踢出一脚电梯球","tag":"足球","author":"活蹦乱跳的体育老师","dur":0,"cover":""},{"id":"dy7428228703982767360","platform":"douyin","vid":"7428228703982767360","title":"q弹的网.踢着玩，收获多多","tag":"足球","author":"毛卤豆维科·KY·2017","dur":0,"cover":""},{"id":"dy7427898570772188442","platform":"douyin","vid":"7427898570772188442","title":"估计又要上热门，烦","tag":"足球","author":"中国足球小将吴探","dur":0,"cover":""},{"id":"dy7394695184853880114","platform":"douyin","vid":"7394695184853880114","title":"凌空抽射，这波操作能给几分？","tag":"足球","author":"王楚","dur":0,"cover":""},{"id":"dy7419974189609667866","platform":"douyin","vid":"7419974189609667866","title":"你相信吗？他只有八岁，优秀！ 这是训练前15分钟的课外娱乐，大家不用上纲上线，孩子学习能力强…","tag":"足球","author":"中国足球小将吴探","dur":0,"cover":""},{"id":"dy7407790753415499062","platform":"douyin","vid":"7407790753415499062","title":"一脚爆射挺进决赛","tag":"足球","author":"成都德瑞足球培训中心","dur":0,"cover":""},{"id":"dy7407791428937600292","platform":"douyin","vid":"7407791428937600292","title":"小克鲁伊夫来了？","tag":"足球","author":"成都德瑞足球培训中心","dur":0,"cover":""},{"id":"dy7422257549140938034","platform":"douyin","vid":"7422257549140938034","title":"优雅，实在是优雅 回馈粉丝团老粉混装杯大杯前三抽肥包，前十抽银包➕墙上15个号 抽两次哦老板…","tag":"足球","author":"汇友潮玩球星卡","dur":0,"cover":""},{"id":"dy7425201847985524003","platform":"douyin","vid":"7425201847985524003","title":"教学系列：为什么你很快却过不了人，射不了门？","tag":"足球","author":"王楚淇","dur":0,"cover":""},{"id":"dy7424794648855514406","platform":"douyin","vid":"7424794648855514406","title":"学会了这三个动作，你在球场上的处理球也能如火纯青！","tag":"足球","author":"张毅峰（峰少）","dur":0,"cover":""},{"id":"dy7427057765367057703","platform":"douyin","vid":"7427057765367057703","title":"踢球后一定记得拉伸哦","tag":"足球","author":"足球扛把子","dur":0,"cover":""}];
+var STORE_KEY = 'xxtk_v1';
+var BILI_FAV_VIDS = ['BV1BR1XzLECK','BV14ZCEztEiQ','BV1zHC2zdEmM','BV1YVsq6xENg'];
+var BILI_FAV_REV = 1;
+var S = loadState();
+var route = {name:'home'};
+var ui = {filter:'全部',curTag:'',gate:false,pinBuf:'',pinErr:false,tab:'add',addMsg:'',ioMsg:'',pinMsg:'',unlocked:false,mgSearch:'',mgTag:'全部',mgLimit:60,mgEdit:null,mgSelectMode:false,mgSelected:{},mgBatchTagOpen:false,showStars:false,authorFilter:'',reported:{}};
+
+var frameResets = 0, endTimer = null, toastTimer = null;
+
+/* ---------- 基础工具 ---------- */
+function esc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function genId(){ return 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function pad2(n){ return n<10 ? '0'+n : ''+n; }
+function fmtDur(sec){
+  sec = Number(sec)||0;
+  if(!sec) return '';
+  var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = Math.floor(sec%60);
+  return h>0 ? (h+':'+pad2(m)+':'+pad2(s)) : (m+':'+pad2(s));
+}
+function mergePreset(target){
+  var seen = {};
+  target.forEach(function(x){ seen[x.platform + '|' + String(x.vid).toLowerCase()] = 1; });
+  var add = [];
+  PRESET_ITEMS.forEach(function(x){
+    var k = x.platform + '|' + String(x.vid).toLowerCase();
+    if(!seen[k]){ seen[k] = 1; add.push(JSON.parse(JSON.stringify(x))); }
+  });
+  if(add.length) target = add.concat(target);
+  return target;
+}
+function defaultState(){
+  var items = SEED.map(function(x,i){ var o = JSON.parse(JSON.stringify(x)); o.id = 'seed'+i; return o; });
+  items = mergePreset(items);
+  return {pin:'2468', presetRev: PRESET_REV, biliFavRev: BILI_FAV_REV, items: items, opName:'家长', logs:[], logSeen:0};
+}
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      var o = JSON.parse(raw);
+      if(o && Array.isArray(o.items)){
+        o.pin = /^\d{4}$/.test(o.pin||'') ? o.pin : '2468';
+        if(!Array.isArray(o.logs)) o.logs = [];
+        if(typeof o.logSeen !== 'number') o.logSeen = 0;
+        if(!o.opName) o.opName = '家长';
+        if((o.presetRev || 1) < PRESET_REV){
+          o.items = mergePreset(o.items);
+          o.presetRev = PRESET_REV;
+          try{ localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(e){}
+        }
+        if((o.biliFavRev || 0) < BILI_FAV_REV){
+          var top = [], rest = [];
+          o.items.forEach(function(x){
+            if(x.platform === 'bilibili' && BILI_FAV_VIDS.indexOf(x.vid) >= 0) top.push(x); else rest.push(x);
+          });
+          if(top.length){
+            var byOrder = [];
+            BILI_FAV_VIDS.forEach(function(v){ top.forEach(function(x){ if(x.vid === v) byOrder.push(x); }); });
+            o.items = byOrder.concat(rest);
+            if(!Array.isArray(o.logs)) o.logs = [];
+            o.logs.unshift({ t: Date.now(), who: (String(o.opName || '家长').trim() || '家长'), act: '导入清单', text: '从 B站「足球」收藏夹导入 ' + byOrder.length + ' 个视频（维维足球pro）' });
+            if(o.logs.length > 500) o.logs.length = 500;
+          }
+          o.biliFavRev = BILI_FAV_REV;
+          try{ localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(e){}
+        }
+        return o;
+      }
+    }
+  }catch(e){}
+  return defaultState();
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){} }
+function curItem(){
+  for(var i=0;i<S.items.length;i++){ if(S.items[i].id === ui.curId) return S.items[i]; }
+  return null;
+}
+function toast(msg){
+  var t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+}
+
+/* ---------- 链接解析 ---------- */
+function parseLink(text){
+  var t = String(text||'').trim();
+  if(!t) return {err:'请先粘贴视频链接'};
+  var m = t.match(/https?:\/\/[^\s，。；;,:"'<>]+/i);
+  var url = m ? m[0] : t;
+
+  var bv = url.match(/BV[0-9A-Za-z]{10}/);
+  if(bv) return {platform:'bilibili', vid:bv[0]};
+  if(/bilibili\.com/i.test(url)){
+    var av = url.match(/[?&]aid=(\d+)/);
+    if(av) return {platform:'bilibili', vid:'av'+av[1]};
+  }
+  if(/b23\.tv/i.test(url)) return {err:'b23.tv 是短链接，程序认不出里面的BV号。请先在浏览器里打开它，再复制地址栏里带 BV 号的完整链接'};
+
+  var dy = url.match(/\/(?:video|note)\/(\d{10,})/) || url.match(/[?&](?:modal_id|vid)=(\d{10,})/);
+  if(dy) return {platform:'douyin', vid:dy[1]};
+  if(/v\.douyin\.com/i.test(url)) return {err:'这是抖音的短链接（v.douyin.com/…），程序读不出里面的视频编号。请在手机浏览器里打开这条短链，等页面跳转后，复制地址栏里带 douyin.com/video/ 一串数字 的完整链接，再粘回来'};
+  if(/douyin\.com/i.test(url)) return {err:'没有识别到抖音视频编号。请在浏览器打开视频页面，复制地址栏里带 douyin.com/video/ 一串数字 的完整链接'};
+
+  return {err:'没认出这个链接。目前支持：B站（地址里带 BV 号的视频）和抖音（带 video/数字编号 的分享链接）'};
+}
+
+/* ---------- B站视频信息（JSONP，跨域可用） ---------- */
+var jsonpN = 0;
+function biliInfo(vid){
+  return new Promise(function(resolve, reject){
+    var cb = 'bili_cb_' + (++jsonpN) + '_' + Date.now();
+    var done = false;
+    var s = document.createElement('script');
+    var param = /^av\d+$/i.test(vid) ? ('aid=' + vid.slice(2)) : ('bvid=' + encodeURIComponent(vid));
+    var timer = setTimeout(function(){
+      if(done) return; done = true; cleanup(); reject(new Error('timeout'));
+    }, 9000);
+    function cleanup(){ clearTimeout(timer); try{ delete window[cb]; }catch(e){ window[cb] = undefined; } if(s.parentNode) s.parentNode.removeChild(s); }
+    window[cb] = function(res){
+      if(done) return; done = true; cleanup();
+      if(res && res.code === 0 && res.data) resolve(res.data);
+      else reject(new Error('api ' + (res && res.code)));
+    };
+    s.onerror = function(){ if(done) return; done = true; cleanup(); reject(new Error('network')); };
+    s.src = 'https://api.bilibili.com/x/web-interface/view?' + param + '&jsonp=jsonp&callback=' + cb;
+    document.head.appendChild(s);
+  });
+}
+
+/* ---------- 播放地址 ---------- */
+function playerSrc(it){
+  if(it.platform === 'douyin'){
+    return 'https://open.douyin.com/player/video?vid=' + encodeURIComponent(it.vid) + '&autoplay=0';
+  }
+  if(/^av\d+$/i.test(it.vid)){
+    return 'https://player.bilibili.com/player.html?aid=' + it.vid.slice(2) + '&page=1&as_wide=1&high_quality=1&danmaku=0&autoplay=0';
+  }
+  return 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(it.vid) + '&page=1&as_wide=1&high_quality=1&danmaku=0&autoplay=0';
+}
+
+/* ---------- 首页 ---------- */
+function allTags(){
+  var seen = {}, out = [];
+  S.items.forEach(function(x){ var t = x.tag || '其他'; if(!seen[t]){ seen[t] = 1; out.push(t); } });
+  return out;
+}
+function homeHTML(){
+  if(ui.showStars) return starsHTML();
+  var tags = allTags();
+  var hour = new Date().getHours();
+  var hi = hour < 11 ? '早上好' : (hour < 14 ? '中午好' : (hour < 18 ? '下午好' : '晚上好'));
+
+  var chips;
+  var list;
+  if(ui.authorFilter){
+    list = S.items.filter(function(x){ return String(x.author||'').trim() === ui.authorFilter; });
+    chips = '<div class="author-bar"><span>⭐ 正在看「<b>' + esc(ui.authorFilter) + '</b>」的视频（' + list.length + ' 个）</span><button onclick="clearAuthor()">看全部 ›</button></div>';
+  } else {
+    list = S.items.filter(function(x){ return ui.filter==='全部' || (x.tag||'其他')===ui.filter; });
+    chips = '<div class="chips"><button class="chip star-chip" onclick="openStars()">⭐ 大咖</button><button class="chip' + (ui.filter==='全部'?' on':'') + '" onclick="setFilter(-1)">全部</button>';
+    tags.forEach(function(t, i){
+      chips += '<button class="chip' + (ui.filter===t?' on':'') + '" onclick="setFilterTag(' + i + ')">' + esc(t) + '</button>';
+    });
+    chips += '</div>';
+  }
+
+  var grid = '';
+  if(!list.length){
+    grid = '<div class="empty">' + (ui.authorFilter ? '这位大咖的视频暂时没有啦' : '这里还空空的～<br>请爸爸妈妈在右上角小齿轮里添加视频') + '</div>';
+  } else {
+    grid = '<div class="grid">' + list.map(cardHTML).join('') + '</div>';
+  }
+
+  return '<div class="page home">'
+    + '<div class="topbar">'
+    +   '<div class="brand"><div class="logo">⚽</div><div><h1>拾柴足球放映厅</h1>'
+    +   '<p class="sub">' + hi + '！今天有 <b>' + S.items.length + '</b> 个好视频</p></div></div>'
+    +   '<button class="lock-btn" onclick="openGate()" aria-label="家长入口">⚙️</button>'
+    + '</div>'
+    + chips + grid
+    + '<div class="home-foot">这里只有教练（爸爸妈妈）放进来的视频，没有别的<br>练完球，也别忘了抬头看看远处哦 👀</div>'
+    + '</div>';
+}
+function starList(){
+  var map = {}, order = [];
+  S.items.forEach(function(it){
+    var a = String(it.author||'').trim();
+    if(!a) return;
+    if(!map[a]){ map[a] = {name:a, n:0, plats:{}}; order.push(a); }
+    map[a].n++;
+    map[a].plats[it.platform] = 1;
+  });
+  var arr = order.map(function(k){ return map[k]; });
+  arr.sort(function(x, y){ return (y.n - x.n) || (x.name < y.name ? -1 : (x.name > y.name ? 1 : 0)); });
+  return arr;
+}
+var STAR_COLORS = [['#FF9F43','#FF6B35'],['#2FA658','#1B7F3B'],['#3AA0FF','#1A5FB4'],['#9B6BFF','#6C3FD6'],['#FF6B9A','#D6336C'],['#17B8A6','#0E7C6F'],['#F5B400','#D98600'],['#6C8CFF','#3B55D9']];
+function starColor(name){
+  var s = 0;
+  for(var i=0;i<name.length;i++) s = (s * 31 + name.charCodeAt(i)) >>> 0;
+  return STAR_COLORS[s % STAR_COLORS.length];
+}
+function starsHTML(){
+  var stars = starList();
+  var cards = stars.length ? stars.map(function(s, i){
+    var c = starColor(s.name);
+    var plats = (s.plats.douyin ? '<span class="sp dy">抖音</span>' : '') + (s.plats.bilibili ? '<span class="sp bl">B站</span>' : '');
+    var rank = i < 3 ? '<span class="star-rank">TOP' + (i+1) + '</span>' : '';
+    return '<article class="star-card" onclick="openStarIdx(' + i + ')">'
+      + rank
+      + '<div class="star-ava" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')">' + esc(s.name.slice(0, 1)) + '</div>'
+      + '<div class="star-name">' + esc(s.name) + '</div>'
+      + '<div class="star-sub">' + plats + '<b>' + s.n + '</b> 个视频</div>'
+      + '<div class="star-go">看TA的视频 ›</div>'
+      + '</article>';
+  }).join('') : '<div class="empty">清单里还没有带作者名字的视频，暂时评不出大咖</div>';
+  return '<div class="page home">'
+    + '<div class="topbar">'
+    +   '<div class="brand"><div class="logo">⚽</div><div><h1>拾柴足球放映厅</h1>'
+    +   '<p class="sub">收藏大咖 · 按你收藏的视频数量排</p></div></div>'
+    +   '<button class="lock-btn" onclick="openGate()" aria-label="家长入口">⚙️</button>'
+    + '</div>'
+    + '<button class="back-plain" onclick="closeStars()">‹ 返回全部视频</button>'
+    + '<div class="stars-head"><h2>⭐ 收藏大咖</h2><p>这些都是你收藏视频里出镜最多的教练和UP主，点一位就能只看TA的视频</p></div>'
+    + '<div class="stars-grid">' + cards + '</div>'
+    + '<div class="home-foot">大咖按收藏数量自动排，收藏了新视频后会跟着变</div>'
+    + '</div>';
+}
+function openStars(){ ui.showStars = true; ui.authorFilter = ''; render(); window.scrollTo(0, 0); }
+function closeStars(){ ui.showStars = false; render(); window.scrollTo(0, 0); }
+function openStarIdx(i){ var s = starList()[i]; if(!s) return; ui.showStars = false; ui.authorFilter = s.name; ui.filter = '全部'; render(); window.scrollTo(0, 0); }
+function clearAuthor(){ ui.authorFilter = ''; render(); window.scrollTo(0, 0); }
+function cardHTML(it){
+  var isnil = (it.title||'').indexOf('暂无') === 0;
+  var fbText = esc((it.tag||'★').slice(0,1));
+  var cover = it.cover ? '<img src="' + esc(it.cover) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '';
+  var plat = it.platform === 'douyin' ? '<span class="badge dy">抖音</span>' : '<span class="badge">B站</span>';
+  var dur = it.dur ? '<span class="dur">' + fmtDur(it.dur) + '</span>' : '';
+  return '<article class="card" onclick="playVideo(\'' + it.id + '\')">'
+    + '<div class="thumb"><div class="fb">' + fbText + '</div>' + cover + plat + dur + '<div class="play-ico">▶</div></div>'
+    + '<div class="card-body"><h3>' + esc(it.title) + '</h3>'
+    + '<div class="meta"><span class="tag">' + esc(it.tag||'其他') + '</span>'
+    + '<span class="author">' + esc(it.author||'') + '</span></div></div>'
+    + '</article>';
+}
+function setFilter(idx){
+  if(idx < 0){ ui.filter = '全部'; }
+  else { ui.filter = allTags()[idx] || '全部'; }
+  render();
+}
+function setFilterTag(idx){ setFilter(idx); }
+
+/* ---------- 播放页 ---------- */
+function playerHTML(){
+  var it = curItem();
+  if(!it){
+    route = {name:'home'};
+    return homeHTML();
+  }
+  var plat = it.platform === 'douyin' ? '抖音' : 'B站';
+  var info = '<span class="tag">' + esc(it.tag||'其他') + '</span><span>' + plat + (it.author ? (' · ' + esc(it.author)) : '') + '</span>';
+  return '<div class="player-view">'
+    + '<div class="p-top">'
+    +   '<button class="p-back" onclick="goHome()">‹ 返回</button>'
+    +   '<div class="p-title">' + esc(it.title) + '</div>'
+    +   '<button class="p-fs" onclick="fsStage()" aria-label="全屏">⛶</button>'
+    + '</div>'
+    + '<div class="p-stage" id="stage">'
+    +   '<div class="p-frame" id="frameWrap"></div>'
+    +   '<div class="p-done" id="doneMask" hidden>'
+    +     '<div class="done-emoji">🎉</div>'
+    +     '<div class="done-title">看完啦！</div>'
+    +     '<div class="done-sub">' + esc(it.title) + '</div>'
+    +     '<button class="btn primary" style="max-width:320px" onclick="goHome()">回目录，挑下一个</button>'
+    +     '<div class="p-row" style="max-width:320px"><button class="btn ghost" onclick="replay()">↻ 再看一遍</button><button class="btn ghost" onclick="dismissDone()">还没看完</button></div>'
+    +   '</div>'
+    + '</div>'
+    + '<div class="p-info">' + info + '</div>'
+    + '<div class="p-actions">'
+    +   '<button class="btn primary" onclick="goHome()">✅ 看完了，回目录挑下一个</button>'
+    +   '<div class="p-row"><button class="btn ghost" onclick="replay()">↻ 重播</button><button class="btn ghost" onclick="goHome()">回目录</button></div>'
+    +   '<button class="p-report" id="reportBtn" onclick="reportVideo(\'' + it.id + '\')">⚠️ 视频打不开 / 看不了？点这里告诉教练</button>'
+    +   '<div class="p-tip">这里只有这一个视频，没有推荐、没有下一个自动播放</div>'
+    + '</div>'
+    + '</div>';
+}
+function playVideo(id){
+  ui.curId = id;
+  route = {name:'player'};
+  try{ history.pushState({stage:'player'}, ''); }catch(e){}
+  render();
+}
+function goHome(){
+  clearTimeout(endTimer); endTimer = null;
+  if(route.name === 'player' && history.state && history.state.stage === 'player'){
+    route = {name:'home'};
+    try{ history.back(); }catch(e){}
+    render();   // 立刻回到目录；popstate 回来时 route 已是 home，不会再重复渲染
+    return;
+  }
+  route = {name:'home'};
+  render();
+}
+window.addEventListener('popstate', function(){
+  if(route.name === 'player'){
+    clearTimeout(endTimer); endTimer = null;
+    route = {name:'home'};
+    render();
+  }
+});
+function mountFrame(it){
+  var wrap = document.getElementById('frameWrap');
+  if(!wrap) return;
+  wrap.innerHTML = '<iframe src="' + playerSrc(it) + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen webkitallowfullscreen mozallowfullscreen scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"></iframe>';
+  var f = wrap.firstElementChild;
+  var loads = 0;
+  var t0 = Date.now();
+  /* 防止播放器里点出去跳到平台推荐页：加载完成后又被导航，就把播放器拉回原视频 */
+  f.addEventListener('load', function(){
+    loads++;
+    if(loads >= 2 && (Date.now() - t0) > 2500 && frameResets < 3){
+      frameResets++;
+      setTimeout(function(){
+        if(route.name === 'player' && document.getElementById('frameWrap')) mountFrame(it);
+      }, 500);
+    }
+  });
+}
+function startPlayback(){
+  var it = curItem();
+  if(!it) return;
+  frameResets = 0;
+  clearTimeout(endTimer); endTimer = null;
+  mountFrame(it);
+  if(it.dur && it.dur > 15){
+    /* 留一点暂停/缓冲的余量；到点盖上“看完啦”遮罩，正好挡住平台播放结束后的推荐画面 */
+    var wait = (Number(it.dur) + 8 + Math.round(Number(it.dur) * 0.15)) * 1000;
+    endTimer = setTimeout(function(){
+      if(route.name === 'player' && curItem() && curItem().id === it.id) showDone();
+    }, wait);
+  }
+}
+function showDone(){
+  clearTimeout(endTimer); endTimer = null;
+  var m = document.getElementById('doneMask');
+  if(m) m.hidden = false;
+}
+function dismissDone(){
+  var m = document.getElementById('doneMask');
+  if(m) m.hidden = true;
+  clearTimeout(endTimer);
+  /* 孩子点“还没看完”后，45 秒后再盖上遮罩，避免停在播放结束推荐页 */
+  endTimer = setTimeout(function(){
+    if(route.name === 'player') showDone();
+  }, 45000);
+}
+function replay(){
+  var m = document.getElementById('doneMask');
+  if(m) m.hidden = true;
+  startPlayback();
+}
+function fsStage(){
+  var st = document.getElementById('stage');
+  if(!st) return;
+  try{
+    if(document.fullscreenElement || document.webkitFullscreenElement){
+      (document.exitFullscreen || document.webkitExitFullscreen || function(){}).call(document);
+    } else {
+      var fn = st.requestFullscreen || st.webkitRequestFullscreen;
+      if(fn) fn.call(st);
+    }
+  }catch(e){}
+}
+
+/* ---------- 家长密码门 ---------- */
+function openGate(){
+  ui.gate = true; ui.pinBuf = ''; ui.pinErr = false;
+  renderGate();
+}
+function closeGate(){
+  ui.gate = false; ui.pinBuf = ''; ui.pinErr = false;
+  renderGate();
+}
+function renderGate(){
+  var m = document.getElementById('gateModal');
+  if(!ui.gate){ if(m) m.parentNode.removeChild(m); return; }
+  if(!m){
+    m = document.createElement('div');
+    m.id = 'gateModal';
+    m.className = 'modal';
+    document.body.appendChild(m);
+    m.innerHTML = '<div class="pin-card">'
+      + '<h2>家长验证</h2>'
+      + '<p>输入 4 位家长密码</p>'
+      + '<div class="pin-dots" id="pinDots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>'
+      + '<div class="keypad">'
+      + '<button class="key" onclick="pinKey(\'1\')">1</button><button class="key" onclick="pinKey(\'2\')">2</button><button class="key" onclick="pinKey(\'3\')">3</button>'
+      + '<button class="key" onclick="pinKey(\'4\')">4</button><button class="key" onclick="pinKey(\'5\')">5</button><button class="key" onclick="pinKey(\'6\')">6</button>'
+      + '<button class="key" onclick="pinKey(\'7\')">7</button><button class="key" onclick="pinKey(\'8\')">8</button><button class="key" onclick="pinKey(\'9\')">9</button>'
+      + '<button class="key fn" onclick="pinKey(\'clr\')">清空</button><button class="key" onclick="pinKey(\'0\')">0</button><button class="key fn" onclick="pinKey(\'del\')">退格</button>'
+      + '</div>'
+      + (S.pin === '2468' ? '<div class="pin-hint">初始密码 2468，进入后请到“设置”里改成自己的密码</div>' : '')
+      + '<button class="pin-cancel" onclick="closeGate()">取消</button>'
+      + '</div>';
+  }
+  updateGateDots();
+}
+function updateGateDots(){
+  var box = document.getElementById('pinDots');
+  if(!box) return;
+  var dots = box.querySelectorAll('.dot');
+  for(var i=0;i<dots.length;i++){ dots[i].className = 'dot' + (i < ui.pinBuf.length ? ' on' : ''); }
+  if(ui.pinErr) box.classList.add('shake'); else box.classList.remove('shake');
+}
+function pinKey(k){
+  if(k === 'del'){ ui.pinBuf = ui.pinBuf.slice(0, -1); }
+  else if(k === 'clr'){ ui.pinBuf = ''; }
+  else if(ui.pinBuf.length < 4){ ui.pinBuf += k; }
+  updateGateDots();
+  if(ui.pinBuf.length === 4){
+    setTimeout(function(){
+      if(ui.pinBuf === (S.pin || '2468')){
+        ui.gate = false; ui.pinBuf = ''; ui.pinErr = false;
+        ui.tab = 'add'; ui.addMsg = ''; ui.ioMsg = ''; ui.pinMsg = '';
+        route = {name:'parent'};
+        render();
+      } else {
+        ui.pinErr = true;
+        updateGateDots();
+        setTimeout(function(){ ui.pinBuf = ''; ui.pinErr = false; updateGateDots(); }, 450);
+      }
+    }, 120);
+  }
+}
+
+/* ---------- 家长端 ---------- */
+function parentHTML(){
+  var body = '';
+  var unread = unreadLogs();
+  if(ui.tab === 'add') body = tabAddHTML();
+  else if(ui.tab === 'manage') body = tabManageHTML();
+  else if(ui.tab === 'logs') body = tabLogsHTML();
+  else if(ui.tab === 'sync') body = tabSyncHTML();
+  else body = tabSetHTML();
+
+  return '<div class="page parent' + (ui.mgSelectMode && ui.tab === 'manage' ? ' has-batch' : '') + '">'
+    + '<div class="ptop"><div class="title">教练席<small>家长管理 · 只有你能看到这里</small></div>'
+    + '<button class="back-kid" onclick="leaveParent()">返回孩子端 ›</button></div>'
+    + '<div class="tabs">'
+    +   '<button class="tab' + (ui.tab==='add'?' on':'') + '" onclick="setTab(\'add\')">添加</button>'
+    +   '<button class="tab' + (ui.tab==='manage'?' on':'') + '" onclick="setTab(\'manage\')">管理 ' + S.items.length + '</button>'
+    +   '<button class="tab' + (ui.tab==='logs'?' on':'') + '" onclick="setTab(\'logs\')">日志' + (unread ? ' <b style="color:#D24B3A">' + unread + '</b>' : '') + '</button>'
+    +   '<button class="tab' + (ui.tab==='sync'?' on':'') + '" onclick="setTab(\'sync\')">同步</button>'
+    +   '<button class="tab' + (ui.tab==='set'?' on':'') + '" onclick="setTab(\'set\')">设置</button>'
+    + '</div>'
+    + body
+    + '</div>';
+}
+function leaveParent(){
+  ui.mgSelectMode = false; ui.mgSelected = {}; ui.mgBatchTagOpen = false; ui.mgEdit = null;
+  route = {name:'home'};
+  render();
+  toast('已回到孩子端');
+}
+function setTab(t){ ui.tab = t; ui.mgBatchTagOpen = false; ui.mgEdit = null; if(t === 'logs'){ S.logSeen = Date.now(); save(); } render(); }
+
+function tabAddHTML(){
+  return '<div class="panel">'
+    + '<h3>添加一个视频</h3>'
+    + '<div class="hint" style="margin-top:4px">在 B站 / 抖音 里找到想给孩子看的视频 → 点「分享」→「复制链接」，把整段分享文案粘贴到下面即可。</div>'
+    + '<label>视频链接 / 分享文案</label>'
+    + '<textarea id="addLink" rows="3" placeholder="例：https://www.bilibili.com/video/BV1Sd6AYYEiu&#10;例：https://www.douyin.com/video/7xxxxxxxxxxxxxxxxxx&#10;整段分享文案直接粘贴也行"></textarea>'
+    + '<label>分类（不填就是“其他”）</label>'
+    + '<input type="text" id="addTag" placeholder="如：语文 / 数学 / 英语 / 科普" maxlength="6">'
+    + '<label>标题（可留空，B站会自动获取）</label>'
+    + '<input type="text" id="addTitle" placeholder="留空即可，自动读取视频标题" maxlength="60">'
+    + '<button class="btn-lg" onclick="addFromInput()">＋ 解析并添加</button>'
+    + (ui.addMsg ? '<div class="status">' + esc(ui.addMsg) + '</div>' : '')
+    + '<div class="note"><b>小提示：</b><br>1）B站链接里带 <b>BV 号</b>（如 BV1Sd6AYYEiu）就能加，标题、时长、封面会自动填好。<br>2）抖音请复制带 <b>video/数字编号</b> 的链接；<b>v.douyin.com</b> 或 <b>b23.tv</b> 这类短链认不出来，先到浏览器打开再复制完整链接。<br>3）抖音视频有的不让网页内嵌播放，如果孩子端黑屏/提示打不开，就换成B站的同一个视频。</div>'
+    + '</div>';
+}
+
+function mgFiltered(){
+  var kw = String(ui.mgSearch||'').trim().toLowerCase();
+  return S.items.filter(function(it){
+    if(ui.mgTag !== '全部' && (it.tag||'其他') !== ui.mgTag) return false;
+    if(!kw) return true;
+    return (String(it.title||'') + ' ' + String(it.author||'') + ' ' + String(it.tag||'')).toLowerCase().indexOf(kw) >= 0;
+  });
+}
+function mgCountText(){
+  var f = mgFiltered().length;
+  return f === S.items.length ? ('共 ' + S.items.length + ' 个视频') : ('筛选出 ' + f + ' 个 / 共 ' + S.items.length + ' 个');
+}
+function mgGridHTML(){
+  var list = mgFiltered();
+  if(!list.length) return '<div class="mg-empty">没有找到匹配的视频<br>换个关键词，或点一下「全部」再试试</div>';
+  var show = list.slice(0, ui.mgLimit);
+  var selMode = !!ui.mgSelectMode;
+  var html = show.map(function(it){
+    var on = selMode && ui.mgSelected[it.id];
+    var cover = it.cover ? '<img src="' + esc(it.cover) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '';
+    var fb = '<span class="fb">' + esc((it.tag||'★').slice(0,1)) + '</span>';
+    var plat = it.platform === 'douyin' ? '<span class="badge dy">抖音</span>' : '<span class="badge">B站</span>';
+    var dur = it.dur ? '<span class="dur">' + fmtDur(it.dur) + '</span>' : '';
+    var check = selMode ? '<span class="mg-check' + (on?' on':'') + '">' + (on?'✓':'') + '</span>' : '';
+    var ops = selMode ? '<div class="mg-sel-hint">' + (on ? '已选中' : '点卡片勾选') + '</div>'
+      : '<div class="mg-ops">'
+        + '<button onclick="moveItem(\'' + it.id + '\',-1)" title="上移">↑</button>'
+        + '<button onclick="moveItem(\'' + it.id + '\',1)" title="下移">↓</button>'
+        + '<button class="edit" onclick="openEdit(\'' + it.id + '\')">改</button>'
+        + '<button class="danger" onclick="removeItem(\'' + it.id + '\')">删</button>'
+        + '</div>';
+    return '<div class="mg-card' + (on?' sel':'') + '"' + (selMode ? ' onclick="mgToggleSel(\'' + it.id + '\', event)"' : '') + '>'
+      + '<div class="mg-thumb">' + fb + cover + plat + dur + '<span class="tag">' + esc(it.tag||'其他') + '</span>' + check + '</div>'
+      + '<div class="mg-body">'
+      +   '<div class="mg-title">' + esc(it.title) + '</div>'
+      +   '<div class="mg-author">' + esc(it.author||'') + '</div>'
+      +   ops
+      + '</div>'
+      + '</div>';
+  }).join('');
+  if(list.length > ui.mgLimit){
+    html += '<div style="grid-column:1/-1"><button class="mg-more" onclick="mgMore()">再显示 60 个（还有 ' + (list.length - ui.mgLimit) + ' 个）</button></div>';
+  }
+  return html;
+}
+function mgRefresh(){
+  var g = document.getElementById('mgGrid');
+  if(g) g.innerHTML = mgGridHTML();
+  var c = document.getElementById('mgCount');
+  if(c) c.textContent = mgCountText();
+  var sc = document.getElementById('mgSelCount');
+  if(sc) sc.textContent = mgSelIds().length;
+}
+function mgSearchInput(v){ ui.mgSearch = v; ui.mgLimit = 60; mgRefresh(); }
+function mgSetTag(t){ ui.mgTag = t; ui.mgLimit = 60; render(); }
+function mgSetTagIdx(i){ mgSetTag(allTags()[i] || '全部'); }
+function mgMore(){ ui.mgLimit += 60; mgRefresh(); }
+function mgSelIds(){
+  var ids = Object.keys(ui.mgSelected || {});
+  return ids.filter(function(id){ for(var i=0;i<S.items.length;i++){ if(S.items[i].id === id) return true; } return false; });
+}
+function mgToggleSelectMode(){
+  ui.mgSelectMode = !ui.mgSelectMode;
+  ui.mgSelected = {};
+  ui.mgBatchTagOpen = false;
+  ui.mgEdit = null;
+  render();
+}
+function mgToggleSel(id, ev){
+  if(ev && ev.stopPropagation) ev.stopPropagation();
+  if(ui.mgSelected[id]) delete ui.mgSelected[id];
+  else ui.mgSelected[id] = 1;
+  mgRefresh();
+}
+function mgSelectAllFiltered(){
+  mgFiltered().forEach(function(x){ ui.mgSelected[x.id] = 1; });
+  mgRefresh();
+}
+function mgClearSel(){ ui.mgSelected = {}; mgRefresh(); }
+function mgBatchDelete(){
+  var ids = mgSelIds();
+  if(!ids.length){ toast('还没有选中视频'); return; }
+  if(!window.confirm('确定删除选中的 ' + ids.length + ' 个视频吗？删除后无法恢复')) return;
+  var names = S.items.filter(function(x){ return ids.indexOf(x.id) >= 0; }).map(function(x){ return x.title; });
+  S.items = S.items.filter(function(x){ return ids.indexOf(x.id) < 0; });
+  addLog(adminName(), '批量删除', '共 ' + ids.length + ' 个视频（《' + (names[0] || '') + '》' + (names.length > 1 ? ' 等' : '') + '）');
+  ui.mgSelected = {}; ui.mgSelectMode = false;
+  save(); render(); toast('已删除 ' + ids.length + ' 个视频');
+}
+function mgOpenBatchTag(){
+  var ids = mgSelIds();
+  if(!ids.length){ toast('还没有选中视频'); return; }
+  ui.mgBatchTagOpen = true;
+  render();
+}
+function mgCloseBatchTag(){ ui.mgBatchTagOpen = false; render(); }
+function mgQuickTag(t){
+  var el = document.getElementById('batchTagInput');
+  if(el){ el.value = t; el.focus(); }
+}
+function mgApplyBatchTag(){
+  var ids = mgSelIds();
+  if(!ids.length){ ui.mgBatchTagOpen = false; render(); return; }
+  var el = document.getElementById('batchTagInput');
+  var v = String((el && el.value) || '').trim().slice(0, 6);
+  if(!v){ toast('请先填新的分类名'); return; }
+  S.items.forEach(function(x){ if(ids.indexOf(x.id) >= 0) x.tag = v; });
+  addLog(adminName(), '批量改分类', '共 ' + ids.length + ' 个视频 → 「' + v + '」');
+  ui.mgBatchTagOpen = false; ui.mgSelected = {}; ui.mgSelectMode = false;
+  save(); render(); toast('已把 ' + ids.length + ' 个视频改为「' + v + '」');
+}
+function batchTagModalHTML(){
+  if(!ui.mgBatchTagOpen) return '';
+  var tags = allTags();
+  var quick = tags.map(function(t){
+    return '<button class="mg-tag-btn" onclick="mgQuickTag(\'' + esc(t) + '\')">' + esc(t) + '</button>';
+  }).join('');
+  return '<div class="modal" id="batchTagModal">'
+    + '<div class="edit-card">'
+    +   '<h3>批量改分类</h3>'
+    +   '<div class="ed-meta" style="margin-top:0">已选中 ' + mgSelIds().length + ' 个视频，它们会一起改成下面这个分类</div>'
+    +   '<label>新的分类名</label>'
+    +   '<input type="text" id="batchTagInput" maxlength="6" placeholder="如：射门 / 盘带 / 体能 / 基础">'
+    +   '<div class="hint" style="margin-top:8px">点下面的分类可直接填入：</div>'
+    +   '<div class="mg-tags" style="padding-top:8px">' + quick + '</div>'
+    +   '<div class="edit-ops">'
+    +     '<button class="save" onclick="mgApplyBatchTag()">确定修改</button>'
+    +     '<button onclick="mgCloseBatchTag()">取消</button>'
+    +   '</div>'
+    + '</div>'
+    + '</div>';
+}
+function mgBatchBarHTML(){
+  if(!ui.mgSelectMode) return '';
+  var n = mgSelIds().length;
+  return '<div class="mg-batch" id="mgBatch">'
+    + '<div class="mg-batch-info">已选 <b id="mgSelCount">' + n + '</b> 个</div>'
+    + '<div class="mg-batch-btns">'
+    +   '<button onclick="mgSelectAllFiltered()">全选当前</button>'
+    +   '<button onclick="mgClearSel()">清空</button>'
+    +   '<button class="tagb" onclick="mgOpenBatchTag()">改分类</button>'
+    +   '<button class="del" onclick="mgBatchDelete()">删除</button>'
+    +   '<button class="done" onclick="mgToggleSelectMode()">完成</button>'
+    + '</div>'
+    + '</div>';
+}
+function tabManageHTML(){
+  if(!S.items.length) return '<div class="panel"><div class="empty">还没有视频，去“添加”里加一个吧</div></div>';
+  var tags = allTags();
+  var chips = '<button class="mg-tag-btn' + (ui.mgTag==='全部'?' on':'') + '" onclick="mgSetTag(\'全部\')">全部 ' + S.items.length + '</button>';
+  tags.forEach(function(t, i){
+    var n = 0; S.items.forEach(function(x){ if((x.tag||'其他')===t) n++; });
+    chips += '<button class="mg-tag-btn' + (ui.mgTag===t?' on':'') + '" onclick="mgSetTagIdx(' + i + ')">' + esc(t) + ' ' + n + '</button>';
+  });
+  return '<div class="panel"><h3>视频管理</h3>'
+    + '<div class="hint" style="margin-top:4px">搜索标题或作者快速定位；点卡片下方按钮可上移、下移、修改、删除；批量整理请点「多选」。</div>'
+    + '<div class="mg-bar"><div class="mg-search"><input type="text" id="mgSearchBox" placeholder="搜标题 / 作者 / 分类" value="' + esc(ui.mgSearch||'') + '" oninput="mgSearchInput(this.value)"></div>'
+    + '<button class="mg-selbtn' + (ui.mgSelectMode?' on':'') + '" onclick="mgToggleSelectMode()">' + (ui.mgSelectMode ? '退出多选' : '☑ 多选') + '</button></div>'
+    + '<div class="mg-tags">' + chips + '</div>'
+    + '<div class="mg-count" id="mgCount">' + mgCountText() + '</div>'
+    + (ui.mgSelectMode ? '<div class="mg-seltip">多选模式：点卡片勾选（可跨筛选累加），用屏幕底部的按钮批量改分类或删除</div>' : '')
+    + '<div class="mg-grid" id="mgGrid">' + mgGridHTML() + '</div>'
+    + '</div>'
+    + mgBatchBarHTML()
+    + batchTagModalHTML()
+    + editSheetHTML();
+}
+function editSheetHTML(){
+  if(!ui.mgEdit) return '';
+  var it = null;
+  for(var i=0;i<S.items.length;i++){ if(S.items[i].id === ui.mgEdit) it = S.items[i]; }
+  if(!it){ ui.mgEdit = null; return ''; }
+  var cover = it.cover ? '<img src="' + esc(it.cover) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '';
+  return '<div class="modal" id="editModal">'
+    + '<div class="edit-card">'
+    +   '<h3>修改视频信息</h3>'
+    +   '<div class="ed-thumb">' + cover + '</div>'
+    +   '<div class="ed-meta">' + (it.platform==='douyin'?'抖音':'B站') + (it.author ? (' · ' + esc(it.author)) : '') + '</div>'
+    +   '<label>标题</label>'
+    +   '<input type="text" id="editTitle" maxlength="80" value="' + esc(it.title) + '">'
+    +   '<label>分类</label>'
+    +   '<input type="text" id="editTag" maxlength="6" value="' + esc(it.tag||'') + '">'
+    +   '<div class="edit-ops">'
+    +     '<button class="save" onclick="saveEdit()">保存</button>'
+    +     '<button onclick="closeEdit()">取消</button>'
+    +   '</div>'
+    +   '<div class="edit-ops">'
+    +     '<button onclick="moveItem(\'' + it.id + '\',-1);closeEdit()">前移一位 ↑</button>'
+    +     '<button onclick="moveItem(\'' + it.id + '\',1);closeEdit()">后移一位 ↓</button>'
+    +     '<button class="danger" onclick="removeItem(\'' + it.id + '\');closeEdit()">删除</button>'
+    +   '</div>'
+    + '</div>'
+    + '</div>';
+}
+function openEdit(id){ ui.mgEdit = id; render(); }
+function closeEdit(){ ui.mgEdit = null; render(); }
+function saveEdit(){
+  var t = document.getElementById('editTitle'), g = document.getElementById('editTag');
+  if(!t) return;
+  for(var i=0;i<S.items.length;i++){
+    if(S.items[i].id === ui.mgEdit){
+      var it = S.items[i];
+      var tv = String(t.value||'').trim().slice(0,80) || it.title;
+      var gv = String((g&&g.value)||'').trim().slice(0,6) || '其他';
+      var parts = [];
+      if(tv !== it.title) parts.push('标题 → 《' + tv + '》');
+      if(gv !== (it.tag||'其他')) parts.push('分类：「' + (it.tag||'其他') + '」→「' + gv + '」');
+      if(parts.length) addLog(adminName(), '修改', '《' + it.title + '》 ' + parts.join('；'));
+      it.title = tv; it.tag = gv;
+    }
+  }
+  ui.mgEdit = null; save(); render(); toast('已保存');
+}
+
+/* ---------- 操作日志 ---------- */
+function adminName(){ return String(S.opName||'家长').trim() || '家长'; }
+function saveOpName(){
+  var el = document.getElementById('opNameBox');
+  if(!el) return;
+  var v = String(el.value||'').trim().slice(0, 8);
+  if(!v){ toast('称呼不能为空'); return; }
+  var old = adminName();
+  S.opName = v;
+  save();
+  if(v !== old) addLog(v, '设置', '管理员称呼：「' + old + '」→「' + v + '」');
+  render(); toast('称呼已保存');
+}
+function addLog(who, act, text){
+  if(!Array.isArray(S.logs)) S.logs = [];
+  S.logs.unshift({ t: Date.now(), who: who || adminName(), act: act || '操作', text: String(text || '').slice(0, 200) });
+  if(S.logs.length > 500) S.logs.length = 500;
+  save();
+}
+function unreadLogs(){
+  var n = 0, seen = Number(S.logSeen || 0);
+  (S.logs || []).forEach(function(l){ if(Number(l.t || 0) > seen) n++; });
+  return n;
+}
+function fmtLogTime(ts){
+  var d = new Date(Number(ts) || 0), now = new Date();
+  var s = pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  if(d.getFullYear() !== now.getFullYear()) s = d.getFullYear() + '-' + s;
+  return s;
+}
+function logActClass(act){
+  act = String(act || '');
+  if(act.indexOf('报错') >= 0) return 'warn';
+  if(act.indexOf('删') >= 0 || act.indexOf('清空') >= 0) return 'red';
+  if(act.indexOf('添加') >= 0 || act.indexOf('导入') >= 0) return 'green';
+  if(act.indexOf('修改') >= 0) return 'blue';
+  if(act.indexOf('顺序') >= 0 || act.indexOf('分类') >= 0) return 'purple';
+  return 'gray';
+}
+function tabLogsHTML(){
+  var logs = S.logs || [];
+  var head = '<div class="panel"><h3>操作日志</h3>'
+    + '<div class="hint" style="margin-top:4px">谁在什么时候添加、删除、调整了什么视频，以及孩子按下的“看不了”报错，都记在这里（最多保留最近 500 条）。</div>'
+    + '<div class="status" style="margin-top:8px">当前操作人称呼：<b>' + esc(adminName()) + '</b>（可在「设置」里改）</div>'
+    + (logs.length ? '<button class="btn-sec" style="background:#FFE8E4;color:#D24B3A" onclick="clearLogs()">清空日志</button>' : '')
+    + '</div>';
+  if(!logs.length){
+    return head + '<div class="panel"><div class="empty">还没有任何记录</div></div>';
+  }
+  var rows = logs.map(function(l){
+    return '<div class="log-row' + (l.act === '报错' ? ' is-warn' : '') + '">'
+      + '<div class="log-top">'
+      +   '<span class="log-who">' + esc(l.who || '家长') + '</span>'
+      +   '<span class="log-act act-' + logActClass(l.act) + '">' + esc(l.act || '操作') + '</span>'
+      +   '<span class="log-time">' + fmtLogTime(l.t) + '</span>'
+      + '</div>'
+      + '<div class="log-text">' + esc(l.text || '') + '</div>'
+      + '</div>';
+  }).join('');
+  return head + '<div class="panel" style="padding-top:6px;padding-bottom:6px">' + rows + '</div>';
+}
+function clearLogs(){
+  if(!window.confirm('确定清空全部操作日志吗？')) return;
+  S.logs = []; S.logSeen = Date.now();
+  save(); render(); toast('日志已清空');
+}
+
+/* ---------- 孩子端：视频看不了报错 ---------- */
+function reportVideo(id){
+  var it = null;
+  for(var i=0;i<S.items.length;i++){ if(S.items[i].id === id) it = S.items[i]; }
+  if(!it) return;
+  if(ui.reported && ui.reported[id]){ toast('已经告诉教练啦，会尽快处理'); return; }
+  if(!ui.reported) ui.reported = {};
+  ui.reported[id] = 1;
+  addLog('孩子', '报错', '反馈《' + it.title + '》看不了（' + (it.platform === 'douyin' ? '抖音' : 'B站') + '）');
+  var b = document.getElementById('reportBtn');
+  if(b){ b.classList.add('done'); b.textContent = '已告诉教练，会尽快处理 ✅'; }
+  toast('已告诉教练 ✅');
+}
+
+function tabSyncHTML(){
+  var code = syncCode();
+  return '<div class="panel">'
+    + '<h3>清单同步（电脑 ↔ 手机）</h3>'
+    + '<div class="hint" style="margin-top:4px">孩子的手机和这台设备不共享数据。用下面的「清单码」搬来搬去：在电脑上整理好 → 复制清单码 → 通过微信/QQ发到手机 → 手机打开本页「同步」→ 粘贴 → 导入覆盖。</div>'
+    + '<label>清单码（不要手动改里面的内容）</label>'
+    + '<textarea id="ioBox" rows="6" spellcheck="false">' + esc(code) + '</textarea>'
+    + '<div class="io-row">'
+    +   '<button class="btn-sec" onclick="copyCode()">复制清单码</button>'
+    +   '<button class="btn-sec" onclick="importCode(\'replace\')">导入（覆盖）</button>'
+    +   '<button class="btn-sec" onclick="importCode(\'merge\')">导入（追加）</button>'
+    + '</div>'
+    + (ui.ioMsg ? '<div class="status">' + esc(ui.ioMsg) + '</div>' : '')
+    + '<div class="note">把本页链接发给孩子手机后，建议在手机浏览器菜单里选「添加到主屏幕」，孩子点桌面图标就能直接进，像一个小程序。</div>'
+    + '</div>';
+}
+
+function tabSetHTML(){
+  return '<div class="panel">'
+    + '<h3>管理员称呼</h3>'
+    + '<div class="hint" style="margin-top:4px">操作日志里用这个称呼记录“谁”做了什么，例如 爸爸 / 妈妈 / 教练。</div>'
+    + '<label>当前称呼</label>'
+    + '<input type="text" id="opNameBox" maxlength="8" value="' + esc(S.opName||'家长') + '" placeholder="如：爸爸">'
+    + '<button class="btn-lg" onclick="saveOpName()">保存称呼</button>'
+    + '</div>'
+    + '<div class="panel">'
+    + '<h3>家长密码</h3>'
+    + (S.pin === '2468' ? '<div class="pin-warn" style="margin-top:10px">当前还是初始密码 2468，孩子也可能猜到，建议现在就改掉。</div>' : '')
+    + '<label>新的 4 位数字密码</label>'
+    + '<input type="password" id="pinNew" inputmode="numeric" maxlength="4" placeholder="输入新的 4 位数字">'
+    + '<button class="btn-lg" onclick="savePin()">保存新密码</button>'
+    + (ui.pinMsg ? '<div class="status">' + esc(ui.pinMsg) + '</div>' : '')
+    + '</div>'
+    + '<div class="panel"><h3>清单操作</h3>'
+    + '<button class="btn-sec" onclick="resetSeed()">恢复默认示例视频（覆盖当前清单）</button>'
+    + '<button class="btn-sec" style="background:#FFE8E4;color:#D24B3A" onclick="clearAll()">清空全部视频</button>'
+    + '<div class="hint">以上两个操作只影响当前这台设备上的清单，并且无法撤销。</div>'
+    + '</div>';
+}
+
+/* ---------- 家长端操作 ---------- */
+function addFromInput(){
+  var linkEl = document.getElementById('addLink');
+  var titleEl = document.getElementById('addTitle');
+  var tagEl = document.getElementById('addTag');
+  if(!linkEl) return;
+  var p = parseLink(linkEl.value);
+  if(p.err){ ui.addMsg = '⚠️ ' + p.err; render(); return; }
+  var dup = S.items.some(function(x){ return x.platform === p.platform && String(x.vid).toLowerCase() === String(p.vid).toLowerCase(); });
+  if(dup){ ui.addMsg = '这个视频已经在清单里了，不用重复添加'; render(); return; }
+
+  var tag = (tagEl && tagEl.value || '').trim().slice(0, 6) || '其他';
+  var manualTitle = (titleEl && titleEl.value || '').trim();
+
+  var item = {
+    id: genId(),
+    platform: p.platform,
+    vid: p.vid,
+    title: manualTitle || (p.platform === 'bilibili' ? 'B站视频 ' + p.vid : '抖音视频 ' + p.vid),
+    tag: tag,
+    author: '',
+    dur: 0,
+    cover: ''
+  };
+  S.items.unshift(item);
+  save();
+
+  if(p.platform === 'bilibili' && !manualTitle){
+    ui.addMsg = '已加入清单 ✅ 正在自动获取标题、时长和封面…';
+    render();
+    biliInfo(p.vid).then(function(d){
+      var cur = null;
+      for(var i=0;i<S.items.length;i++){ if(S.items[i].id === item.id) cur = S.items[i]; }
+      if(!cur) return;
+      cur.title = d.title || cur.title;
+      cur.author = (d.owner && d.owner.name) || '';
+      cur.dur = Number(d.duration) || 0;
+      cur.cover = String(d.pic || '').replace(/^http:/, 'https:');
+      save();
+      addLog(adminName(), '添加', '《' + cur.title + '》 来源：B站');
+      ui.addMsg = '已添加并自动填好信息 ✅  「' + cur.title + '」';
+      render();
+    }).catch(function(){
+      addLog(adminName(), '添加', '《' + item.title + '》 来源：B站（未自动获取到标题）');
+      ui.addMsg = '已添加，但没自动拿到标题（可能网络问题或请求太频繁）。可以到「管理」里手动改标题。';
+      render();
+    });
+  } else {
+    addLog(adminName(), '添加', '《' + item.title + '》 来源：' + (p.platform === 'douyin' ? '抖音' : 'B站'));
+    ui.addMsg = '已添加 ✅';
+    render();
+  }
+}
+
+function updateField(id, key, val){
+  for(var i=0;i<S.items.length;i++){
+    if(S.items[i].id === id){
+      var it = S.items[i];
+      var v = String(val||'').trim();
+      if(key === 'title'){
+        var nt = v.slice(0,120) || it.title;
+        if(nt !== it.title){ addLog(adminName(), '修改', '《' + it.title + '》 标题 → 《' + nt + '》'); it.title = nt; }
+      }
+      if(key === 'tag'){
+        var ng = v.slice(0,6) || '其他';
+        if(ng !== (it.tag||'其他')){ addLog(adminName(), '修改', '《' + it.title + '》 分类：「' + (it.tag||'其他') + '」→「' + ng + '」'); it.tag = ng; }
+      }
+    }
+  }
+  save();
+  toast('已保存');
+}
+function moveItem(id, delta){
+  var i = -1;
+  for(var k=0;k<S.items.length;k++){ if(S.items[k].id === id){ i = k; break; } }
+  if(i < 0) return;
+  var j = i + delta;
+  if(j < 0 || j >= S.items.length) return;
+  var tmp = S.items[i]; S.items[i] = S.items[j]; S.items[j] = tmp;
+  addLog(adminName(), '调整顺序', '《' + S.items[j].title + '》' + (delta < 0 ? '上移' : '下移') + ' 1 位');
+  save(); render();
+}
+function removeItem(id){
+  var it = null;
+  for(var i=0;i<S.items.length;i++){ if(S.items[i].id === id) it = S.items[i]; }
+  if(!it) return;
+  if(!window.confirm('确定删除「' + it.title + '」吗？')) return;
+  S.items = S.items.filter(function(x){ return x.id !== id; });
+  addLog(adminName(), '删除', '《' + it.title + '》');
+  save(); render(); toast('已删除');
+}
+
+function syncCode(){
+  return JSON.stringify({app:'xxtk', v:1, items:S.items});
+}
+function copyCode(){
+  var box = document.getElementById('ioBox');
+  if(!box) return;
+  var done = function(){
+    ui.ioMsg = '已复制清单码 ✅ 发到手机后，在手机页面的「同步」里粘贴，点「导入（覆盖）」';
+    render();
+  };
+  var fallback = function(){
+    try{
+      box.focus(); box.select(); box.setSelectionRange(0, 999999);
+      var ok = document.execCommand('copy');
+      if(ok){ done(); return; }
+    }catch(e){}
+    ui.ioMsg = '没能自动复制，请长按上面的文本框，手动全选复制';
+    render();
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+function importCode(mode){
+  var box = document.getElementById('ioBox');
+  if(!box) return;
+  var data;
+  try{ data = JSON.parse((box.value||'').trim()); }
+  catch(e){ ui.ioMsg = '⚠️ 清单码格式不对，请把复制的内容原样完整粘贴进来'; render(); return; }
+  var arr = Array.isArray(data) ? data : (data && data.items);
+  var clean = (arr || []).filter(function(x){ return x && x.platform && x.vid && /^[A-Za-z0-9_-]+$/.test(String(x.vid)); }).map(function(x){
+    var id = (x.id && /^[A-Za-z0-9_-]+$/.test(String(x.id))) ? String(x.id) : genId();
+    return {
+      id: id,
+      platform: x.platform === 'douyin' ? 'douyin' : 'bilibili',
+      vid: String(x.vid),
+      title: String(x.title || '').slice(0,120) || '未命名视频',
+      tag: String(x.tag || '其他').slice(0,6) || '其他',
+      author: String(x.author || '').slice(0,60),
+      dur: Number(x.dur) || 0,
+      cover: /^https:\/\//.test(String(x.cover || '')) ? String(x.cover) : ''
+    };
+  });
+  if(!clean.length){ ui.ioMsg = '⚠️ 清单码里没有找到有效的视频'; render(); return; }
+  if(mode === 'replace'){
+    S.items = clean;
+  } else {
+    var seen = {};
+    S.items.forEach(function(x){ seen[x.platform + '|' + String(x.vid).toLowerCase()] = 1; });
+    clean.forEach(function(x){
+      var k = x.platform + '|' + String(x.vid).toLowerCase();
+      if(!seen[k]){ seen[k] = 1; S.items.push(x); }
+    });
+  }
+  save();
+  addLog(adminName(), '导入清单', (mode === 'replace' ? '覆盖导入 ' : '追加导入 ') + clean.length + ' 个视频，导入后共 ' + S.items.length + ' 个');
+  ui.ioMsg = '导入成功 ✅ 当前清单共 ' + S.items.length + ' 个视频';
+  render();
+}
+
+function savePin(){
+  var el = document.getElementById('pinNew');
+  if(!el) return;
+  var v = String(el.value || '').trim();
+  if(!/^\d{4}$/.test(v)){ ui.pinMsg = '⚠️ 请输入 4 位数字'; render(); return; }
+  S.pin = v; save();
+  addLog(adminName(), '修改家长密码', '家长密码已更新');
+  ui.pinMsg = '家长密码已修改 ✅ 请记牢';
+  render();
+}
+function resetSeed(){
+  if(!window.confirm('确定用默认示例视频覆盖当前清单吗？')) return;
+  S.items = defaultState().items;
+  addLog(adminName(), '恢复默认示例', '清单重置为 ' + S.items.length + ' 个示例视频');
+  save(); render(); toast('已恢复默认示例');
+}
+function clearAll(){
+  if(!window.confirm('确定清空全部视频吗？')) return;
+  var n0 = S.items.length;
+  S.items = [];
+  addLog(adminName(), '清空全部视频', '清空前共 ' + n0 + ' 个视频');
+  save(); render(); toast('已清空');
+}
+
+/* ---------- 总渲染 ---------- */
+function render(){
+  var app = document.getElementById('app');
+  if(!app) return;
+  if(route.name === 'player'){
+    app.innerHTML = playerHTML();
+    if(route.name === 'player') startPlayback();
+  } else if(route.name === 'parent'){
+    app.innerHTML = parentHTML();
+    window.scrollTo(0, 0);
+  } else {
+    app.innerHTML = homeHTML();
+  }
+  renderGate();
+}
+
+/* 启动 */
+render();
+</script>
+</body>
+</html>
