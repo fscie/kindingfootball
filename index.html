@@ -191,6 +191,9 @@ textarea{resize:vertical}
 .mg-card.sel{outline:3px solid #2FA658;outline-offset:-1px;background:#F0FBE6}
 .mg-sel-hint{margin-top:auto;padding-top:4px;height:30px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#2FA658}
 .mg-card.sel .mg-sel-hint{color:#176C36}
+.mg-grid.mg-selmode{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mg-grid.mg-selmode .mg-card{cursor:pointer}
+.mg-grid.mg-dragging .mg-card{transition:background .08s,border-color .08s}
 .parent.has-batch{padding-bottom:170px}
 .mg-batch{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.25);padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 .mg-batch-info{font-size:13.5px;font-weight:800;color:#12301D;text-align:center}
@@ -892,7 +895,7 @@ function mgGridHTML(){
         + '<button class="edit" onclick="openEdit(\'' + it.id + '\')">改</button>'
         + '<button class="danger" onclick="removeItem(\'' + it.id + '\')">删</button>'
         + '</div>';
-    return '<div class="mg-card' + (on?' sel':'') + '"' + (selMode ? ' onclick="mgToggleSel(\'' + it.id + '\', event)"' : '') + '>'
+    return '<div class="mg-card' + (on?' sel':'') + '" data-id="' + esc(it.id) + '"' + (selMode ? ' onclick="mgToggleSel(\'' + it.id + '\', event)"' : '') + '>'
       + '<div class="mg-thumb">' + fb + cover + plat + dur + '<span class="tag">' + esc(it.tag||'其他') + '</span>' + check + '</div>'
       + '<div class="mg-body">'
       +   '<div class="mg-title">' + esc(it.title) + '</div>'
@@ -931,6 +934,7 @@ function mgToggleSelectMode(){
 }
 function mgToggleSel(id, ev){
   if(ev && ev.stopPropagation) ev.stopPropagation();
+  if(ui.mgSuppressClick && Date.now() - ui.mgSuppressClick < 450){ ui.mgSuppressClick = 0; return; }
   if(ui.mgSelected[id]) delete ui.mgSelected[id];
   else ui.mgSelected[id] = 1;
   mgRefresh();
@@ -939,6 +943,123 @@ function mgSelectAllFiltered(){
   mgFiltered().forEach(function(x){ ui.mgSelected[x.id] = 1; });
   mgRefresh();
 }
+/* ---------- 多选：长按后滑动连续勾选（支持触屏和鼠标拖动） ---------- */
+function mgElCard(el){
+  while(el && el !== document.body){
+    if(el.classList && el.classList.contains('mg-card')) return el;
+    el = el.parentNode;
+  }
+  return null;
+}
+function mgCardTarget(e){
+  var card = mgElCard(e.target);
+  if(!card) return null;
+  return card.getAttribute('data-id') || null;
+}
+function mgPaintCard(id, on){
+  if(on) ui.mgSelected[id] = 1; else delete ui.mgSelected[id];
+  var cards = document.querySelectorAll('#mgGrid .mg-card');
+  for(var i=0;i<cards.length;i++){
+    if(cards[i].getAttribute('data-id') === id){
+      cards[i].classList.toggle('sel', !!on);
+      var ck = cards[i].querySelector('.mg-check');
+      if(ck){ ck.classList.toggle('on', !!on); ck.textContent = on ? '✓' : ''; }
+      var hint = cards[i].querySelector('.mg-sel-hint');
+      if(hint) hint.textContent = on ? '已选中' : '点卡片勾选';
+      break;
+    }
+  }
+  var sc = document.getElementById('mgSelCount');
+  if(sc) sc.textContent = mgSelIds().length;
+}
+function mgDragPoint(x, y){
+  var d = ui.mgDrag;
+  if(!d) return;
+  var card = mgElCard(document.elementFromPoint(x, y));
+  if(!card) return;
+  var id = card.getAttribute('data-id');
+  if(!id || d.lastId === id) return;
+  d.lastId = id;
+  mgPaintCard(id, d.mode === 'add');
+}
+function mgDragActivate(){
+  var d = ui.mgDrag;
+  if(!d) return;
+  if(d.timer){ clearTimeout(d.timer); d.timer = null; }
+  if(d.active) return;
+  d.active = true;
+  if(!d.lastId) d.lastId = d.startId;
+  var g = document.getElementById('mgGrid');
+  if(g) g.classList.add('mg-dragging');
+  try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+  mgPaintCard(d.lastId, d.mode === 'add');
+  toast('滑动经过卡片即可连续勾选，松手结束');
+}
+function mgDragStart(kind, x, y, id){
+  if(!ui.mgSelectMode || !id) return;
+  mgDragCancel();
+  ui.mgDrag = { kind: kind, startX: x, startY: y, startId: id, lastId: null, mode: ui.mgSelected[id] ? 'remove' : 'add', active: false, timer: null };
+  if(kind === 'touch'){
+    var d = ui.mgDrag;
+    d.timer = setTimeout(function(){
+      if(ui.mgDrag !== d) return;
+      mgDragActivate();
+    }, 300);
+  }
+}
+function mgDragMove(x, y){
+  var d = ui.mgDrag;
+  if(!d) return;
+  if(!d.active){
+    var dx = x - d.startX, dy = y - d.startY;
+    var dist2 = dx*dx + dy*dy;
+    if(d.kind === 'mouse' && dist2 > 36){ mgDragActivate(); mgDragPoint(x, y); return; }
+    if(dist2 > 100){ mgDragCancel(); }
+    return;
+  }
+  mgDragPoint(x, y);
+}
+function mgDragEnd(){
+  var d = ui.mgDrag;
+  if(!d) return;
+  if(d.active) ui.mgSuppressClick = Date.now();
+  mgDragCancel();
+}
+function mgDragCancel(){
+  if(!ui.mgDrag) return;
+  if(ui.mgDrag.timer) clearTimeout(ui.mgDrag.timer);
+  ui.mgDrag = null;
+  var g = document.getElementById('mgGrid');
+  if(g) g.classList.remove('mg-dragging');
+}
+document.addEventListener('touchstart', function(e){
+  if(e.touches.length !== 1 || !ui.mgSelectMode) return;
+  var id = mgCardTarget(e);
+  if(!id) return;
+  mgDragStart('touch', e.touches[0].clientX, e.touches[0].clientY, id);
+}, {passive: true});
+document.addEventListener('touchmove', function(e){
+  if(!ui.mgDrag) return;
+  var tp = e.touches[0];
+  if(!tp) return;
+  if(ui.mgDrag.active && e.cancelable) e.preventDefault();
+  mgDragMove(tp.clientX, tp.clientY);
+}, {passive: false});
+document.addEventListener('touchend', function(){ if(ui.mgDrag) mgDragEnd(); }, {passive: true});
+document.addEventListener('touchcancel', function(){ if(ui.mgDrag){ if(ui.mgDrag.active) ui.mgSuppressClick = Date.now(); mgDragCancel(); } }, {passive: true});
+document.addEventListener('mousedown', function(e){
+  if(e.button !== 0 || !ui.mgSelectMode) return;
+  var id = mgCardTarget(e);
+  if(!id) return;
+  mgDragStart('mouse', e.clientX, e.clientY, id);
+});
+document.addEventListener('mousemove', function(e){
+  if(ui.mgDrag) mgDragMove(e.clientX, e.clientY);
+});
+document.addEventListener('mouseup', function(){ if(ui.mgDrag) mgDragEnd(); });
+document.addEventListener('contextmenu', function(e){
+  if(ui.mgDrag && ui.mgDrag.active && e.cancelable) e.preventDefault();
+});
 function mgClearSel(){ ui.mgSelected = {}; mgRefresh(); }
 function mgBatchDelete(){
   var ids = mgSelIds();
@@ -1021,8 +1142,8 @@ function tabManageHTML(){
     + '<button class="mg-selbtn' + (ui.mgSelectMode?' on':'') + '" onclick="mgToggleSelectMode()">' + (ui.mgSelectMode ? '退出多选' : '☑ 多选') + '</button></div>'
     + '<div class="mg-tags">' + chips + '</div>'
     + '<div class="mg-count" id="mgCount">' + mgCountText() + '</div>'
-    + (ui.mgSelectMode ? '<div class="mg-seltip">多选模式：点卡片勾选（可跨筛选累加），用屏幕底部的按钮批量改分类或删除</div>' : '')
-    + '<div class="mg-grid" id="mgGrid">' + mgGridHTML() + '</div>'
+    + (ui.mgSelectMode ? '<div class="mg-seltip">多选模式：点卡片勾选；或长按一张卡片后滑动手指连续勾选（从已选卡片开始滑则连续取消）。可跨筛选累加，用屏幕底部按钮批量改分类或删除</div>' : '')
+    + '<div class="mg-grid' + (ui.mgSelectMode?' mg-selmode':'') + '" id="mgGrid">' + mgGridHTML() + '</div>'
     + '</div>'
     + mgBatchBarHTML()
     + batchTagModalHTML()
